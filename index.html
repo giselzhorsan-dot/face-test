@@ -68,13 +68,13 @@
  .steps span{color:var(--mut);line-height:1.6;font-size:15px}
 
  /* statistik */
- .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .stat{background:var(--card);border-radius:16px;padding:20px;text-align:center;border:1px solid var(--line)}
  .stat .n{font-size:34px;font-weight:800}
  .stat .l{color:var(--mut);font-size:13px;margin-top:4px}
 
  /* galeri */
- .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .gtile{border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
  .gtile svg{width:62%;height:62%}
  .gtile small{position:absolute;bottom:10px;left:12px;font-weight:600;font-size:13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
@@ -99,7 +99,7 @@
  }
 
 /* ===== menu baru + latar per menu ===== */
-body{background:var(--bg);transition:background .6s,color .6s}
+html,body{overflow-x:hidden}body{background:var(--bg);transition:background .6s,color .6s}
 #bg,#bgc{position:fixed;inset:0;z-index:-1;pointer-events:none}
 #bgc{opacity:0;transition:opacity .8s}#bgc svg{width:100%;height:100%}
 body[data-v=creator] #bgc{opacity:1}
@@ -114,10 +114,10 @@ body[data-v=creator]{--bg:#f3e7cf;--card:rgba(232,213,176,.88);--txt:#2a1a0e;--m
 body[data-v=creator] nav{background:rgba(243,231,207,.94)}
 .view{max-width:900px;margin:0 auto;padding:28px 18px 60px;min-height:130vh}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.6}
-.tile h3{margin:6px 0}.tile p{margin:0 0 6px;color:var(--mut);font-size:14px}
-.sq{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;margin:0;color:var(--txt);background:var(--card)}
-.big{font-size:42px}
-.led{position:relative;overflow:hidden;border-radius:20px;padding:4px;background:#000;width:100%;margin:0;cursor:pointer}
+.tile{min-width:0;overflow-wrap:anywhere}.tile h3{margin:6px 0}.tile p{margin:0 0 6px;color:var(--mut);font-size:14px}
+.sq{min-height:150px;padding:12px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;margin:0;color:var(--txt);background:var(--card)}
+.big{font-size:34px}
+.led{min-width:0;position:relative;overflow:hidden;border-radius:20px;padding:4px;background:#000;width:100%;margin:0;cursor:pointer}
 .led::before{content:"";position:absolute;inset:-60%;background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red);animation:sp 2.5s linear infinite}
 .led>.sq{position:relative;border-radius:16px;border:0;background:#111;color:#fff}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -203,7 +203,7 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
   <p style="margin-top:22px"><button class="cta" data-k="fitur">Jelajahi fitur ↓</button></p>
  </section>
 
- <section id="s-menu" style="padding-top:20px"><span class="tag">Menu</span><h2>Jelajahi menu</h2><p class="sub">Ketuk salah satu kotak.</p><div class="grid" style="grid-template-columns:1fr 1fr"><button class="tile sq" data-k="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji</p></button><button class="tile sq" data-k="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-k="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-k="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-k="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-k="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator &amp; sandi</p></button><button class="tile sq" data-k="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang web ini</p></button><div class="led" data-k="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></section>
+ <section id="s-menu" style="padding-top:20px"><span class="tag">Menu</span><h2>Jelajahi menu</h2><p class="sub">Ketuk salah satu kotak.</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="tile sq" data-k="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji</p></button><button class="tile sq" data-k="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-k="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-k="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-k="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-k="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator &amp; sandi</p></button><button class="tile sq" data-k="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang web ini</p></button><div class="led" data-k="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></section>
 
  <!-- Fitur -->
  <section id="s-fitur">
