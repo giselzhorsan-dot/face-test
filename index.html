@@ -39,6 +39,30 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
 .stk svg,.map svg{width:100%;background:rgba(107,68,35,.1);border:2px solid var(--line);border-radius:12px}
 .quote{border:2px double var(--line);border-radius:12px;padding:18px;text-align:center;font-style:italic;font-size:19px;margin:16px 0}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.hero{position:relative;text-align:center;overflow:hidden;padding-top:20px}
+.hero h1{font-size:32px;line-height:1.2;margin:10px 0}
+.grad{background:linear-gradient(90deg,#22d3ee,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero svg.art{width:200px;max-width:65%;margin:10px auto;display:block;position:relative}
+.blob{position:absolute;border-radius:50%;opacity:.5;animation:fl 7s ease-in-out infinite;pointer-events:none}
+.b1{width:80px;height:80px;background:#3b82f6;left:-20px;top:60px}.b2{width:46px;height:46px;background:#f472b6;right:14px;top:20px;animation-delay:-2s}
+.b3{width:64px;height:64px;border:6px solid #22d3ee;right:-12px;bottom:40px;animation-delay:-4s}
+.tri{position:absolute;left:14%;top:6px;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:26px solid #22d3ee;opacity:.6;animation:fl 6s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-16px) rotate(12deg)}}
+.item svg{width:44px;height:44px}
+.steps{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.steps li{position:relative;padding:0 0 22px 26px;line-height:1.6}
+.steps li::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat .n{font-size:30px;font-weight:800}.stat .l{color:var(--mut);font-size:13px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gt{border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.gt svg{width:60%;height:60%}.gt small{position:absolute;bottom:10px;left:12px;color:#fff;font-weight:600}
+.t1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.t2{background:linear-gradient(135deg,#db2777,#f59e0b)}
+.t3{background:linear-gradient(135deg,#059669,#22d3ee)}.t4{background:linear-gradient(135deg,#7c3aed,#f472b6)}
+.gi{margin-top:12px;min-height:44px;line-height:1.6}
+@media(min-width:700px){.stats,.gal{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 
 <div id="gate" class="gatewrap"><div class="card">
@@ -55,21 +79,44 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
 </div></div>
 
 <div id="home" class="hide">
-<nav><div class="menu" id="menu">
- <button data-v="beranda" class="on">🏠 Beranda</button><button data-v="game">🎮 Game</button>
- <button data-v="koding">💻 Museum Kode</button><button data-v="creator">🧑‍🎨 Creator</button></div>
+<nav><div class="menu" id="menu"><button data-v="beranda" class="on">🏠 Beranda</button><button data-v="fitur">✨ Fitur</button><button data-v="cara">⚙️ Cara Kerja</button><button data-v="galeri">🖼️ Galeri</button><button data-v="game">🎮 Game</button><button data-v="koding">💻 Museum Kode</button><button data-v="alat">🧰 Alat</button><button data-v="creator">🧑‍🎨 Creator</button><button data-v="tentang">ℹ️ Tentang</button></div>
  <button class="out" style="width:auto;margin:0;padding:8px 12px;font-size:14px" onclick="keluar()">Keluar</button></nav>
 
 <!-- BERANDA -->
-<div class="view" id="v-beranda">
- <h1>Halo, <span id="who"></span> 👋</h1>
- <p class="sub">Verifikasi wajahmu berhasil. Pilih salah satu menu di bawah untuk menjelajah.</p>
+<div class="view hero" id="v-beranda">
+ <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="tri"></span>
+ <p class="sub" style="margin:0">Verifikasi berhasil ✅</p>
+ <h1>Selamat datang,<br><span class="grad" id="who"></span></h1>
+ <p class="sub">Wajah dan sandimu cocok. Kamu masuk ke area yang hanya terbuka lewat verifikasi wajah. Pilih menu di bawah atau lewat bar di atas.</p>
+ <svg class="art" viewBox="0 0 200 220"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+  <g fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"><path d="M20 60V30a10 10 0 0 1 10-10h30"/><path d="M140 20h30a10 10 0 0 1 10 10v30"/><path d="M180 160v30a10 10 0 0 1-10 10h-30"/><path d="M60 200H30a10 10 0 0 1-10-10v-30"/></g>
+  <circle cx="100" cy="100" r="46" fill="#1e293b" stroke="#475569" stroke-width="3"/><circle cx="84" cy="94" r="6" fill="#e2e8f0"/><circle cx="116" cy="94" r="6" fill="#e2e8f0"/>
+  <path d="M84 118q16 14 32 0" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  <rect x="30" y="98" width="140" height="4" rx="2" fill="#22d3ee"><animateTransform attributeName="transform" type="translate" values="0 -60;0 60;0 -60" dur="3s" repeatCount="indefinite"/></rect></svg>
+ <h2 style="text-align:left;margin-top:18px">Jelajahi menu</h2>
+ <div class="grid"><button class="tile sq" data-v="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji di sini</p></button><button class="tile sq" data-v="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-v="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-v="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-v="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-v="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator, sandi, hitung hari</p></button><button class="tile sq" data-v="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang website ini</p></button><div class="led" data-v="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></div>
+
+<!-- FITUR -->
+<div class="view hide" id="v-fitur"><h1>✨ Fitur</h1><p class="sub">Tiga lapisan sederhana yang diuji pada website ini.</p>
  <div class="grid">
-  <button class="tile sq" data-v="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button>
-  <button class="tile sq" data-v="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button>
-  <div class="led" data-v="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div>
+  <div class="tile item"><svg viewBox="0 0 48 48" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><circle cx="24" cy="21" r="6"/><path d="M13 36c2-6 7-8 11-8s9 2 11 8"/></svg><h3>Pengenalan Wajah</h3><p>Wajahmu diubah menjadi 128 angka unik lalu dibandingkan saat login.</p></div>
+  <div class="tile item"><svg viewBox="0 0 48 48" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"><rect x="9" y="21" width="30" height="22" rx="5"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="32" r="3" fill="#f472b6"/></svg><h3>Sandi Terenkripsi</h3><p>Sandi tidak disimpan mentah, hanya hasil hash dengan salt acak.</p></div>
+  <div class="tile item"><svg viewBox="0 0 48 48" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg><h3>Data di Perangkat</h3><p>Tidak ada foto yang disimpan, dan tidak ada data yang dikirim ke server.</p></div>
  </div>
-</div>
+ <div class="stats"><div class="stat"><div class="n grad" data-c="128">0</div><div class="l">angka per wajah</div></div><div class="stat"><div class="n grad" data-c="0">0</div><div class="l">foto disimpan</div></div><div class="stat"><div class="n grad" data-c="2">0</div><div class="l">faktor verifikasi</div></div><div class="stat"><div class="n grad" data-c="100" data-s="%">0</div><div class="l">diproses di HP</div></div></div></div>
+
+<!-- CARA KERJA -->
+<div class="view hide" id="v-cara"><h1>⚙️ Cara Kerja</h1><p class="sub">Alur singkat yang baru saja kamu lewati.</p>
+ <ol class="steps"><li data-n="1"><b>Izin kamera</b><br>Browser meminta izinmu sebelum kamera menyala.</li><li data-n="2"><b>Deteksi wajah</b><br>Model mencari tepat satu wajah di dalam bingkai kamera.</li><li data-n="3"><b>Embedding</b><br>Wajah dirangkum menjadi vektor angka, bukan gambar.</li><li data-n="4"><b>Pencocokan</b><br>Jarak vektor dengan data tersimpan dihitung; di bawah ambang batas berarti cocok.</li><li data-n="5"><b>Masuk beranda</b><br>Sandi dan wajah sama-sama lolos, lalu halaman ini terbuka.</li></ol></div>
+
+<!-- GALERI -->
+<div class="view hide" id="v-galeri"><h1>🖼️ Galeri</h1><p class="sub">Ketuk salah satu ilustrasi.</p>
+ <div class="gal">
+  <div class="gt t1" onclick="gi('Perisai: simbol perlindungan data dan akun.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 8v14c0 14-8 22-20 28C20 50 12 42 12 28V14z"/><path d="M22 32l8 8 14-16"/></svg><small>Perisai</small></div>
+  <div class="gt t2" onclick="gi('Kamera: mata sistem yang menangkap wajahmu secara langsung.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="18" width="52" height="34" rx="7"/><circle cx="32" cy="35" r="9"/><path d="M22 18l3-7h14l3 7"/></svg><small>Kamera</small></div>
+  <div class="gt t3" onclick="gi('Gembok: sandi sebagai faktor kedua selain wajah.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="40" height="28" rx="6"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><circle cx="32" cy="42" r="4" fill="#fff"/></svg><small>Gembok</small></div>
+  <div class="gt t4" onclick="gi('Pemindai: proses membaca ciri wajah menjadi angka.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="16" opacity=".75"/><circle cx="32" cy="32" r="24" opacity=".5"/></svg><small>Pemindai</small></div>
+ </div><div class="tile gi" id="gi">Pilih satu ilustrasi.</div></div>
 
 <!-- GAME -->
 <div class="view hide" id="v-game">
@@ -104,6 +151,17 @@ for (let i = 1; i &lt;= 3; i++) console.log(i);</pre></div>
  <div class="tile" style="margin-top:12px"><h3>🌱 Ruang 4: Mulai Belajar</h3>
   <p>Mulai dari satu bahasa (Python atau JavaScript), buat proyek kecil, lalu salah dan perbaiki. Konsisten 30 menit sehari lebih baik daripada maraton sekali sebulan.</p></div>
 </div>
+
+<!-- ALAT -->
+<div class="view hide" id="v-alat"><h1>🧰 Alat</h1><p class="sub">Tiga alat kecil yang bisa langsung dipakai.</p>
+ <div class="tile"><h3>🧮 Kalkulator</h3><p>Contoh: (12+8)*3/4</p><input id="kal" placeholder="Ketik hitungan"><button onclick="kalk()">Hitung</button><div class="out2" id="kalo"></div></div>
+ <div class="tile" style="margin-top:12px"><h3>📅 Hitung Hari</h3><p>Pilih tanggal, lihat selisihnya dari hari ini.</p><input id="tgl" type="date"><button onclick="hari()">Hitung</button><div class="out2" id="hario"></div></div>
+ <div class="tile" style="margin-top:12px"><h3>🔑 Pembuat Sandi</h3><p>Sandi acak 14 karakter.</p><button onclick="sandi()">Buat Sandi</button><div class="out2" id="sandio" style="word-break:break-all"></div></div></div>
+
+<!-- TENTANG -->
+<div class="view hide" id="v-tentang"><h1>ℹ️ Tentang</h1>
+ <div class="tile"><p>Website ini dibuat untuk menguji sistem verifikasi wajah dan sandi. Semua pengecekan berjalan di browser, jadi cocok untuk percobaan, tetapi belum dirancang untuk melindungi data penting. Belum ada deteksi liveness, sehingga foto wajah di layar masih berpotensi menipu sistem.</p></div>
+ <div class="tile" style="margin-top:12px"><p>Rencana pengembangan: deteksi kedip atau tengok kepala, penyimpanan akun di server, dan halaman profil.</p></div></div>
 
 <!-- CREATOR -->
 <div class="view hide" id="v-creator">
@@ -213,6 +271,7 @@ function buka(v){
  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  document.body.classList.toggle('vint',v==='creator');
  window.scrollTo(0,0);
+ if(v==='fitur')hitungAngka();
 }
 function keluar(){sessionStorage.removeItem('user');location.reload()}
 
@@ -242,5 +301,15 @@ function jalan(){
  try{new Function('console',$('code').value)({log:f})}catch(e){out.push('Error: '+e.message)}
  $('co').textContent=out.join('\n')||'(tidak ada output)';
 }
+
+function gi(t){document.getElementById('gi').textContent=t}
+function kalk(){const e=$('kal').value;if(!/^[0-9+\-*\/().%\s]+$/.test(e)){$('kalo').textContent='Hanya angka dan + - * / ( )';return}
+ try{$('kalo').textContent='= '+new Function('return '+e)()}catch(x){$('kalo').textContent='Hitungan tidak valid'}}
+function hari(){const v=$('tgl').value;if(!v)return;const d=Math.round((new Date(v)-new Date(new Date().toDateString()))/864e5);
+ $('hario').textContent=d===0?'Itu hari ini!':d>0?d+' hari lagi':Math.abs(d)+' hari yang lalu'}
+function sandi(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';const a=crypto.getRandomValues(new Uint8Array(14));
+ $('sandio').textContent=Array.from(a,x=>c[x%c.length]).join('')}
+function hitungAngka(){document.querySelectorAll('#v-fitur [data-c]').forEach(el=>{const a=+el.dataset.c,s=el.dataset.s||'',t0=performance.now();
+ (function f(t){const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(a*p)+s;if(p<1)requestAnimationFrame(f)})(t0)})}
 if(sessionStorage.getItem('user'))tampilkanHome();
 </script></body></html>
