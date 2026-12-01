@@ -1,122 +1,278 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FaceGate</title>
+<title>Verifikasi Wajah</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--ac:#3b82f6}
-body.vint{--bg:#f3e7cf;--card:#e8d5b0;--line:#6b4423;--txt:#2a1a0e;--mut:#5b4128;--ac:#6b4423}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);transition:background .6s,color .6s}
-body.vint{font-family:Georgia,serif}
-.hide{display:none!important}
-.gatewrap{min-height:100vh;display:flex;justify-content:center;padding:24px}
-.card{background:var(--card);border-radius:16px;padding:24px;width:100%;max-width:420px;height:fit-content}
-video{width:100%;border-radius:12px;background:#000;transform:scaleX(-1);display:block}
-input,button,textarea{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:0;font-size:16px;font-family:inherit}
-button{background:var(--ac);color:#fff;cursor:pointer}
-button.alt{background:#475569}button.out{background:#ef4444}button:disabled{opacity:.5}
-#msg{margin-top:12px;min-height:22px}
-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:10px;align-items:center}
-.menu{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav button{width:auto;margin:0;padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap;background:transparent;color:var(--mut)}
-nav button.on{background:var(--ac);color:#fff}
-.view{max-width:900px;margin:0 auto;padding:28px 18px 60px}
-h1,h2{margin:0 0 8px}.sub{color:var(--mut);line-height:1.7}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+ :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--blue:#3b82f6;--cyan:#22d3ee;--pink:#f472b6;--green:#4ade80;--ac:#3b82f6}
+ *{box-sizing:border-box}
+ html{scroll-behavior:smooth}
+ body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+ .hide{display:none!important}
+
+ /* ---------- GERBANG VERIFIKASI ---------- */
+ .gatewrap{min-height:100vh;display:flex;justify-content:center;padding:24px}
+ .card{background:var(--card);border-radius:16px;padding:24px;width:100%;max-width:420px;height:fit-content}
+ .card h2{margin-top:0}
+ video{width:100%;border-radius:12px;background:#000;transform:scaleX(-1);display:block}
+ input,button,textarea{font-family:inherit;width:100%;padding:12px;margin-top:10px;border-radius:8px;border:0;font-size:16px}
+ button{background:var(--ac);color:#fff;cursor:pointer}
+ button.alt{background:#475569}
+ button.out{background:#ef4444}
+ button:disabled{opacity:.5}
+ #msg{margin-top:12px;min-height:22px}
+
+ /* ---------- BERANDA ---------- */
+ #home{scroll-padding-top:70px}
+ nav{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 14px}
+ .brand{font-weight:700;white-space:nowrap;margin-right:6px}
+ .menu{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+ .menu::-webkit-scrollbar{display:none}
+ .menu button{width:auto;margin:0;padding:8px 14px;background:transparent;color:var(--mut);border-radius:999px;font-size:14px;white-space:nowrap}
+ .menu button.on{background:var(--ac);color:#fff}
+ nav .out{width:auto;margin:0;padding:8px 14px;font-size:14px}
+
+ section{padding:56px 20px;max-width:900px;margin:0 auto}
+ section h2{font-size:26px;margin:0 0 8px}
+ .sub{color:var(--mut);margin:0 0 28px;line-height:1.6}
+ .tag{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--cyan);text-transform:uppercase;margin-bottom:8px}
+
+ /* hero */
+ .hero{position:relative;text-align:center;padding-top:40px;overflow:hidden}
+ .hero h1{font-size:32px;line-height:1.2;margin:10px 0}
+ .grad{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+ .hero p{color:var(--mut);line-height:1.7;max-width:520px;margin:0 auto 20px}
+ .hero svg.art{width:220px;max-width:70%;margin:10px auto 0;display:block;position:relative;z-index:1}
+ .cta{display:inline-block;width:auto;padding:12px 24px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--cyan));font-weight:600}
+ .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:float 7s ease-in-out infinite}
+ .b1{width:90px;height:90px;background:var(--blue);left:-20px;top:70px}
+ .b2{width:50px;height:50px;background:var(--pink);right:18px;top:30px;animation-delay:-2s}
+ .b3{width:70px;height:70px;border:6px solid var(--cyan);background:transparent;right:-14px;bottom:60px;animation-delay:-4s}
+ .b4{width:26px;height:26px;background:var(--green);left:30px;bottom:50px;animation-delay:-1s}
+ .tri{position:absolute;left:14%;top:12px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid var(--cyan);opacity:.6;animation:float 6s ease-in-out infinite}
+ @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}}
+
+ /* fitur */
+ .grid{display:grid;gap:14px}
+ .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+ .item svg{width:44px;height:44px;margin-bottom:10px}
+ .item h3{margin:0 0 6px;font-size:18px}
+ .item p{margin:0;color:var(--mut);line-height:1.6;font-size:15px}
+
+ /* langkah */
+ .steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:14px}
+ .steps li{position:relative;padding:0 0 26px 28px}
+ .steps li::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+ .steps b{display:block;margin-bottom:4px}
+ .steps span{color:var(--mut);line-height:1.6;font-size:15px}
+
+ /* statistik */
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .stat{background:var(--card);border-radius:16px;padding:20px;text-align:center;border:1px solid var(--line)}
+ .stat .n{font-size:34px;font-weight:800}
+ .stat .l{color:var(--mut);font-size:13px;margin-top:4px}
+
+ /* galeri */
+ .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .gtile{border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+ .gtile svg{width:62%;height:62%}
+ .gtile small{position:absolute;bottom:10px;left:12px;font-weight:600;font-size:13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+ .t1{background:linear-gradient(135deg,#2563eb,#22d3ee)}
+ .t2{background:linear-gradient(135deg,#db2777,#f59e0b)}
+ .t3{background:linear-gradient(135deg,#059669,#22d3ee)}
+ .t4{background:linear-gradient(135deg,#7c3aed,#f472b6)}
+
+ /* kontak */
+ .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;line-height:1.7;color:var(--mut)}
+ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 20px 50px;border-top:1px solid var(--line)}
+
+ /* animasi muncul */
+ .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+ .rv.in{opacity:1;transform:none}
+
+ @media(min-width:700px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .hero h1{font-size:44px}
+ }
+
+/* ===== menu baru + latar per menu ===== */
+body{background:var(--bg);transition:background .6s,color .6s}
+#bg,#bgc{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#bgc{opacity:0;transition:opacity .8s}#bgc svg{width:100%;height:100%}
+body[data-v=creator] #bgc{opacity:1}
+body[data-v=beranda] #bg{background:radial-gradient(circle at 15% 10%,rgba(59,130,246,.3),transparent 45%),radial-gradient(circle at 90% 75%,rgba(244,114,182,.25),transparent 45%)}
+body[data-v=game]{--bg:#1a0b2e;--card:rgba(52,18,90,.85);--ac:#ec4899;--line:#6d28d9}
+body[data-v=game] #bg{background:radial-gradient(circle at 80% 10%,rgba(236,72,153,.35),transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Ctext x='8' y='42' font-size='30' opacity='.2'%3E🎮%3C/text%3E%3Ctext x='72' y='108' font-size='30' opacity='.2'%3E🎲%3C/text%3E%3Ctext x='84' y='36' font-size='22' opacity='.2'%3E⭐%3C/text%3E%3C/svg%3E")}
+body[data-v=koding]{--bg:#06121f;--card:rgba(10,32,54,.86);--ac:#0891b2;--line:#155e75}
+body[data-v=koding] #bg{background:radial-gradient(circle at 10% 20%,rgba(34,211,238,.22),transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110'%3E%3Ctext x='6' y='34' font-size='20' fill='cyan' opacity='.18' font-family='monospace'%3E%7B %7D%3C/text%3E%3Ctext x='70' y='74' font-size='20' fill='cyan' opacity='.18' font-family='monospace'%3E%3C/%3E%3C/text%3E%3Ctext x='20' y='100' font-size='16' fill='lime' opacity='.15' font-family='monospace'%3E0110%3C/text%3E%3C/svg%3E")}
+body[data-v=alat]{--bg:#042f2e;--card:rgba(6,64,62,.86);--ac:#0d9488;--line:#0f766e}
+body[data-v=alat] #bg{background:linear-gradient(rgba(45,212,191,.12) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(45,212,191,.12) 1px,transparent 1px) 0 0/34px 34px,radial-gradient(circle at 85% 15%,rgba(45,212,191,.3),transparent 45%)}
+body[data-v=creator]{--bg:#f3e7cf;--card:rgba(232,213,176,.88);--txt:#2a1a0e;--mut:#5b4128;--line:#6b4423;--ac:#6b4423;font-family:Georgia,serif}
+body[data-v=creator] nav{background:rgba(243,231,207,.94)}
+.view{max-width:900px;margin:0 auto;padding:28px 18px 60px;min-height:130vh}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.6}
-.tile h3{margin:6px 0}.tile p{margin:0;color:var(--mut);font-size:14px}
+.tile h3{margin:6px 0}.tile p{margin:0 0 6px;color:var(--mut);font-size:14px}
 .sq{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;margin:0;color:var(--txt);background:var(--card)}
-.big{font-size:44px}
-.led{position:relative;overflow:hidden;border-radius:20px;padding:4px;background:#000;width:100%;margin:0}
+.big{font-size:42px}
+.led{position:relative;overflow:hidden;border-radius:20px;padding:4px;background:#000;width:100%;margin:0;cursor:pointer}
 .led::before{content:"";position:absolute;inset:-60%;background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red);animation:sp 2.5s linear infinite}
 .led>.sq{position:relative;border-radius:16px;border:0;background:#111;color:#fff}
 @keyframes sp{to{transform:rotate(360deg)}}
 .row{display:flex;gap:8px}.row button{margin-top:6px}
 .out2{margin-top:10px;font-weight:600;min-height:24px}
 pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:auto;font-size:13px}
-.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:16px}.tl p{margin:0 0 14px;line-height:1.6}
-.stk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px}
-.stk svg,.map svg{width:100%;background:rgba(107,68,35,.1);border:2px solid var(--line);border-radius:12px}
-.quote{border:2px double var(--line);border-radius:12px;padding:18px;text-align:center;font-style:italic;font-size:19px;margin:16px 0}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:16px}.tl p{margin:0 0 14px;line-height:1.6;color:var(--txt);font-size:15px}
+.quote{border:2px double var(--line);border-radius:12px;padding:18px;text-align:center;font-style:italic;font-size:19px;margin:16px 0;background:var(--card)}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="bgc"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="pg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#f7edd8"/><stop offset="1" stop-color="#dcc593"/></radialGradient></defs>
+<rect width="400" height="800" fill="url(#pg)"/>
+<rect x="8" y="8" width="384" height="784" fill="none" stroke="#6b4423" stroke-width="2" stroke-dasharray="6 4" opacity=".5"/>
+<g fill="#8b5a2b" stroke="#2a1a0e" stroke-width="1.2" opacity=".28" transform="translate(10 210) scale(1.25)">
+<path d="M20 20l40 15 15 30-10 12-30-25z"/><path d="M85 85l50 4 25-1 8 8-50 2-30-4z"/><path d="M105 25q30-12 50 5 8 25-10 38-25 4-40-12z"/><path d="M175 30l25-8 12 12-14 10 10 14-18 4-10-18z"/><path d="M232 52l35-8 25 20-30 10-20-4z"/></g>
+<g opacity=".3" stroke="#2a1a0e" fill="none" stroke-width="2"><circle cx="338" cy="70" r="34"/><circle cx="338" cy="70" r="26"/><path d="M338 36v68M304 70h68"/><path d="M338 44l7 26-7 26-7-26z" fill="#8b1a1a"/>
+<circle cx="62" cy="96" r="30" fill="#c9a66b"/><path d="M34 84q14-10 28 0t26 12M50 66q8 8 6 22" /></g>
+<g fill="#8b5a2b" stroke="#2a1a0e" opacity=".3">
+<g transform="translate(10 640)"><rect y="62" width="80" height="10"/><rect x="8" y="52" width="64" height="10"/><rect x="16" y="42" width="48" height="10"/><rect x="24" y="32" width="32" height="10"/><path d="M32 32q8-22 16 0z"/></g>
+<g transform="translate(110 640)"><rect x="30" y="20" width="12" height="52"/><rect x="22" y="64" width="28" height="8"/><circle cx="36" cy="14" r="8" fill="#d9a441"/></g>
+<g transform="translate(180 646)"><rect x="5" y="40" width="70" height="32"/><path d="M5 40l15-15h40l15 15z"/></g>
+<g transform="translate(270 650)"><path d="M0 62L45 4l45 58z"/><path d="M20 62l25-34 25 34z" fill="#c9a66b"/></g>
+<g transform="translate(300 690)"><path d="M0 50V16q40-20 80 0v34z"/></g></g>
+<g opacity=".26" fill="#6b4423" stroke="#2a1a0e"><g transform="translate(28 470) scale(.9)"><circle cx="30" cy="22" r="16" fill="#c9a66b"/><path d="M2 80q28-44 56 0z"/></g>
+<g transform="translate(300 500) scale(.9)"><circle cx="30" cy="22" r="16" fill="#c9a66b"/><path d="M2 80q28-44 56 0z"/><path d="M14 8h32l-4-12H18z" fill="#2a1a0e"/></g>
+<g transform="translate(160 560) scale(.8)"><circle cx="30" cy="22" r="16" fill="#c9a66b"/><path d="M2 80q28-44 56 0z" fill="#fff"/></g></g>
+<g fill="#6b4423" opacity=".25"><circle cx="120" cy="40" r="3"/><circle cx="220" cy="130" r="2"/><circle cx="370" cy="420" r="3"/><circle cx="30" cy="380" r="2"/><circle cx="250" cy="600" r="2"/></g>
+</svg></div>
 
-.hero{position:relative;text-align:center;overflow:hidden;padding-top:20px}
-.hero h1{font-size:32px;line-height:1.2;margin:10px 0}
-.grad{background:linear-gradient(90deg,#22d3ee,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero svg.art{width:200px;max-width:65%;margin:10px auto;display:block;position:relative}
-.blob{position:absolute;border-radius:50%;opacity:.5;animation:fl 7s ease-in-out infinite;pointer-events:none}
-.b1{width:80px;height:80px;background:#3b82f6;left:-20px;top:60px}.b2{width:46px;height:46px;background:#f472b6;right:14px;top:20px;animation-delay:-2s}
-.b3{width:64px;height:64px;border:6px solid #22d3ee;right:-12px;bottom:40px;animation-delay:-4s}
-.tri{position:absolute;left:14%;top:6px;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:26px solid #22d3ee;opacity:.6;animation:fl 6s ease-in-out infinite;pointer-events:none}
-@keyframes fl{50%{transform:translateY(-16px) rotate(12deg)}}
-.item svg{width:44px;height:44px}
-.steps{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
-.steps li{position:relative;padding:0 0 22px 26px;line-height:1.6}
-.steps li::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
-.stat .n{font-size:30px;font-weight:800}.stat .l{color:var(--mut);font-size:13px}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gt{border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
-.gt svg{width:60%;height:60%}.gt small{position:absolute;bottom:10px;left:12px;color:#fff;font-weight:600}
-.t1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.t2{background:linear-gradient(135deg,#db2777,#f59e0b)}
-.t3{background:linear-gradient(135deg,#059669,#22d3ee)}.t4{background:linear-gradient(135deg,#7c3aed,#f472b6)}
-.gi{margin-top:12px;min-height:44px;line-height:1.6}
-@media(min-width:700px){.stats,.gal{grid-template-columns:repeat(4,1fr)}}
-</style></head><body>
+<!-- ============ GERBANG VERIFIKASI ============ -->
+<div id="gate" class="gatewrap">
+ <div class="card">
+  <h2>🔐 Verifikasi Wajah</h2>
 
-<div id="gate" class="gatewrap"><div class="card">
- <h2>🔐 Verifikasi Wajah</h2>
- <div id="step1"><p>Website ini membutuhkan akses kamera untuk memverifikasi wajah kamu.</p>
-  <button id="btnCam" onclick="mintaKamera()">Izinkan Akses Kamera</button></div>
- <div id="step2" class="hide">
-  <video id="v" autoplay playsinline muted></video>
-  <input id="u" placeholder="Username" autocomplete="username">
-  <input id="p" type="password" placeholder="Sandi" autocomplete="current-password">
-  <button id="btnLogin" onclick="proses('login')">Verifikasi &amp; Masuk</button>
-  <button id="btnReg" class="alt" onclick="proses('register')">Daftarkan Wajah Baru</button></div>
- <div id="msg"></div>
-</div></div>
+  <div id="step1">
+   <p>Website ini membutuhkan akses kamera untuk memverifikasi wajah kamu.</p>
+   <button id="btnCam" onclick="mintaKamera()">Izinkan Akses Kamera</button>
+  </div>
 
-<div id="home" class="hide">
-<nav><div class="menu" id="menu"><button data-v="beranda" class="on">🏠 Beranda</button><button data-v="fitur">✨ Fitur</button><button data-v="cara">⚙️ Cara Kerja</button><button data-v="galeri">🖼️ Galeri</button><button data-v="game">🎮 Game</button><button data-v="koding">💻 Museum Kode</button><button data-v="alat">🧰 Alat</button><button data-v="creator">🧑‍🎨 Creator</button><button data-v="tentang">ℹ️ Tentang</button></div>
- <button class="out" style="width:auto;margin:0;padding:8px 12px;font-size:14px" onclick="keluar()">Keluar</button></nav>
+  <div id="step2" class="hide">
+   <video id="v" autoplay playsinline muted></video>
+   <input id="u" placeholder="Username" autocomplete="username">
+   <input id="p" type="password" placeholder="Sandi" autocomplete="current-password">
+   <button id="btnLogin" onclick="proses('login')">Verifikasi &amp; Masuk</button>
+   <button id="btnReg" class="alt" onclick="proses('register')">Daftarkan Wajah Baru</button>
+  </div>
 
-<!-- BERANDA -->
-<div class="view hero" id="v-beranda">
- <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="tri"></span>
- <p class="sub" style="margin:0">Verifikasi berhasil ✅</p>
- <h1>Selamat datang,<br><span class="grad" id="who"></span></h1>
- <p class="sub">Wajah dan sandimu cocok. Kamu masuk ke area yang hanya terbuka lewat verifikasi wajah. Pilih menu di bawah atau lewat bar di atas.</p>
- <svg class="art" viewBox="0 0 200 220"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
-  <g fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"><path d="M20 60V30a10 10 0 0 1 10-10h30"/><path d="M140 20h30a10 10 0 0 1 10 10v30"/><path d="M180 160v30a10 10 0 0 1-10 10h-30"/><path d="M60 200H30a10 10 0 0 1-10-10v-30"/></g>
-  <circle cx="100" cy="100" r="46" fill="#1e293b" stroke="#475569" stroke-width="3"/><circle cx="84" cy="94" r="6" fill="#e2e8f0"/><circle cx="116" cy="94" r="6" fill="#e2e8f0"/>
-  <path d="M84 118q16 14 32 0" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
-  <rect x="30" y="98" width="140" height="4" rx="2" fill="#22d3ee"><animateTransform attributeName="transform" type="translate" values="0 -60;0 60;0 -60" dur="3s" repeatCount="indefinite"/></rect></svg>
- <h2 style="text-align:left;margin-top:18px">Jelajahi menu</h2>
- <div class="grid"><button class="tile sq" data-v="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji di sini</p></button><button class="tile sq" data-v="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-v="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-v="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-v="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-v="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator, sandi, hitung hari</p></button><button class="tile sq" data-v="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang website ini</p></button><div class="led" data-v="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></div>
-
-<!-- FITUR -->
-<div class="view hide" id="v-fitur"><h1>✨ Fitur</h1><p class="sub">Tiga lapisan sederhana yang diuji pada website ini.</p>
- <div class="grid">
-  <div class="tile item"><svg viewBox="0 0 48 48" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><circle cx="24" cy="21" r="6"/><path d="M13 36c2-6 7-8 11-8s9 2 11 8"/></svg><h3>Pengenalan Wajah</h3><p>Wajahmu diubah menjadi 128 angka unik lalu dibandingkan saat login.</p></div>
-  <div class="tile item"><svg viewBox="0 0 48 48" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"><rect x="9" y="21" width="30" height="22" rx="5"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="32" r="3" fill="#f472b6"/></svg><h3>Sandi Terenkripsi</h3><p>Sandi tidak disimpan mentah, hanya hasil hash dengan salt acak.</p></div>
-  <div class="tile item"><svg viewBox="0 0 48 48" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg><h3>Data di Perangkat</h3><p>Tidak ada foto yang disimpan, dan tidak ada data yang dikirim ke server.</p></div>
+  <div id="msg"></div>
  </div>
- <div class="stats"><div class="stat"><div class="n grad" data-c="128">0</div><div class="l">angka per wajah</div></div><div class="stat"><div class="n grad" data-c="0">0</div><div class="l">foto disimpan</div></div><div class="stat"><div class="n grad" data-c="2">0</div><div class="l">faktor verifikasi</div></div><div class="stat"><div class="n grad" data-c="100" data-s="%">0</div><div class="l">diproses di HP</div></div></div></div>
+</div>
 
-<!-- CARA KERJA -->
-<div class="view hide" id="v-cara"><h1>⚙️ Cara Kerja</h1><p class="sub">Alur singkat yang baru saja kamu lewati.</p>
- <ol class="steps"><li data-n="1"><b>Izin kamera</b><br>Browser meminta izinmu sebelum kamera menyala.</li><li data-n="2"><b>Deteksi wajah</b><br>Model mencari tepat satu wajah di dalam bingkai kamera.</li><li data-n="3"><b>Embedding</b><br>Wajah dirangkum menjadi vektor angka, bukan gambar.</li><li data-n="4"><b>Pencocokan</b><br>Jarak vektor dengan data tersimpan dihitung; di bawah ambang batas berarti cocok.</li><li data-n="5"><b>Masuk beranda</b><br>Sandi dan wajah sama-sama lolos, lalu halaman ini terbuka.</li></ol></div>
+<!-- ============ BERANDA ============ -->
+<div id="home" class="hide">
+ <nav>
+  <span class="brand">🛡️ FaceGate</span>
+  <div class="menu" id="menu"><button data-k="beranda" class="on">🏠 Beranda</button><button data-k="fitur">✨ Fitur</button><button data-k="cara">⚙️ Cara Kerja</button><button data-k="galeri">🖼️ Galeri</button><button data-k="game">🎮 Game</button><button data-k="koding">💻 Museum Kode</button><button data-k="alat">🧰 Alat</button><button data-k="creator">🧑‍🎨 Creator</button><button data-k="tentang">ℹ️ Tentang</button></div>
+  <button class="out" onclick="keluar()">Keluar</button>
+ </nav>
 
-<!-- GALERI -->
-<div class="view hide" id="v-galeri"><h1>🖼️ Galeri</h1><p class="sub">Ketuk salah satu ilustrasi.</p>
- <div class="gal">
-  <div class="gt t1" onclick="gi('Perisai: simbol perlindungan data dan akun.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 8v14c0 14-8 22-20 28C20 50 12 42 12 28V14z"/><path d="M22 32l8 8 14-16"/></svg><small>Perisai</small></div>
-  <div class="gt t2" onclick="gi('Kamera: mata sistem yang menangkap wajahmu secara langsung.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="18" width="52" height="34" rx="7"/><circle cx="32" cy="35" r="9"/><path d="M22 18l3-7h14l3 7"/></svg><small>Kamera</small></div>
-  <div class="gt t3" onclick="gi('Gembok: sandi sebagai faktor kedua selain wajah.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="40" height="28" rx="6"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><circle cx="32" cy="42" r="4" fill="#fff"/></svg><small>Gembok</small></div>
-  <div class="gt t4" onclick="gi('Pemindai: proses membaca ciri wajah menjadi angka.')"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="16" opacity=".75"/><circle cx="32" cy="32" r="24" opacity=".5"/></svg><small>Pemindai</small></div>
- </div><div class="tile gi" id="gi">Pilih satu ilustrasi.</div></div>
+ <div id="v-beranda">
+ <!-- Beranda -->
+ <section id="s-beranda" class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="tri"></span>
+  <span class="tag">Verifikasi berhasil ✅</span>
+  <h1>Selamat datang,<br><span class="grad" id="who"></span></h1>
+  <p>Wajah dan sandimu cocok. Kamu sudah masuk ke area yang hanya bisa dibuka lewat verifikasi wajah. Geser ke bawah untuk menjelajahi halaman ini.</p>
+  <svg class="art" viewBox="0 0 200 220" aria-hidden="true">
+   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+   <g fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round">
+    <path d="M20 60V30a10 10 0 0 1 10-10h30"/><path d="M140 20h30a10 10 0 0 1 10 10v30"/>
+    <path d="M180 160v30a10 10 0 0 1-10 10h-30"/><path d="M60 200H30a10 10 0 0 1-10-10v-30"/>
+   </g>
+   <circle cx="100" cy="100" r="46" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+   <circle cx="84" cy="94" r="6" fill="#e2e8f0"/><circle cx="116" cy="94" r="6" fill="#e2e8f0"/>
+   <path d="M84 118q16 14 32 0" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+   <rect x="30" y="98" width="140" height="4" rx="2" fill="#22d3ee" opacity=".85">
+    <animateTransform attributeName="transform" type="translate" values="0 -60;0 60;0 -60" dur="3s" repeatCount="indefinite"/>
+   </rect>
+  </svg>
+  <p style="margin-top:22px"><button class="cta" data-k="fitur">Jelajahi fitur ↓</button></p>
+ </section>
+
+ <section id="s-menu" style="padding-top:20px"><span class="tag">Menu</span><h2>Jelajahi menu</h2><p class="sub">Ketuk salah satu kotak.</p><div class="grid" style="grid-template-columns:1fr 1fr"><button class="tile sq" data-k="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji</p></button><button class="tile sq" data-k="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-k="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-k="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-k="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-k="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator &amp; sandi</p></button><button class="tile sq" data-k="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang web ini</p></button><div class="led" data-k="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></section>
+
+ <!-- Fitur -->
+ <section id="s-fitur">
+  <span class="tag">Fitur</span>
+  <h2>Apa yang ada di sini</h2>
+  <p class="sub">Tiga lapisan sederhana yang diuji pada website ini.</p>
+  <div class="grid">
+   <div class="item rv">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><circle cx="24" cy="21" r="6"/><path d="M13 36c2-6 7-8 11-8s9 2 11 8"/></svg>
+    <h3>Pengenalan Wajah</h3><p>Wajahmu diubah menjadi 128 angka unik lalu dibandingkan saat login.</p>
+   </div>
+   <div class="item rv">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"><rect x="9" y="21" width="30" height="22" rx="5"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="32" r="3" fill="#f472b6"/></svg>
+    <h3>Sandi Terenkripsi</h3><p>Sandi tidak disimpan mentah, hanya hasil hash dengan salt acak.</p>
+   </div>
+   <div class="item rv">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg>
+    <h3>Data di Perangkat</h3><p>Tidak ada foto yang disimpan, dan tidak ada data yang dikirim ke server.</p>
+   </div>
+  </div>
+
+  <div class="stats" style="margin-top:22px">
+   <div class="stat rv"><div class="n grad" data-c="128">0</div><div class="l">angka per wajah</div></div>
+   <div class="stat rv"><div class="n grad" data-c="0">0</div><div class="l">foto disimpan</div></div>
+   <div class="stat rv"><div class="n grad" data-c="2">0</div><div class="l">faktor verifikasi</div></div>
+   <div class="stat rv"><div class="n grad" data-c="100" data-s="%">0</div><div class="l">diproses di HP</div></div>
+  </div>
+ </section>
+
+ <!-- Cara kerja -->
+ <section id="s-cara">
+  <span class="tag">Cara kerja</span>
+  <h2>Dari kamera sampai beranda</h2>
+  <p class="sub">Alur singkat yang baru saja kamu lewati.</p>
+  <ol class="steps">
+   <li class="rv" data-n="1"><b>Izin kamera</b><span>Browser meminta izinmu sebelum kamera menyala.</span></li>
+   <li class="rv" data-n="2"><b>Deteksi wajah</b><span>Model mencari tepat satu wajah di dalam bingkai kamera.</span></li>
+   <li class="rv" data-n="3"><b>Embedding</b><span>Wajah dirangkum menjadi vektor angka, bukan gambar.</span></li>
+   <li class="rv" data-n="4"><b>Pencocokan</b><span>Jarak vektor dengan data tersimpan dihitung, di bawah ambang batas berarti cocok.</span></li>
+   <li class="rv" data-n="5"><b>Masuk beranda</b><span>Sandi dan wajah sama-sama lolos, lalu halaman ini terbuka.</span></li>
+  </ol>
+ </section>
+
+ <!-- Galeri -->
+ <section id="s-galeri">
+  <span class="tag">Galeri</span>
+  <h2>Ilustrasi</h2>
+  <p class="sub">Beberapa objek bertema keamanan.</p>
+  <div class="gal">
+   <div class="gtile t1 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 8v14c0 14-8 22-20 28C20 50 12 42 12 28V14z"/><path d="M22 32l8 8 14-16"/></svg><small>Perisai</small></div>
+   <div class="gtile t2 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="18" width="52" height="34" rx="7"/><circle cx="32" cy="35" r="9"/><path d="M22 18l3-7h14l3 7"/></svg><small>Kamera</small></div>
+   <div class="gtile t3 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="40" height="28" rx="6"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><circle cx="32" cy="42" r="4" fill="#fff"/></svg><small>Gembok</small></div>
+   <div class="gtile t4 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="16" opacity=".75"/><circle cx="32" cy="32" r="24" opacity=".5"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" opacity=".9"/></svg><small>Pemindai</small></div>
+  </div>
+ </section>
+
+ <!-- Tentang -->
+ <section id="s-tentang">
+  <span class="tag">Tentang</span>
+  <h2>Tentang website ini</h2>
+  <div class="box rv">
+   Website ini dibuat untuk menguji sistem verifikasi wajah dan sandi. Semua pengecekan berjalan di browser, jadi cocok untuk percobaan, tetapi belum dirancang untuk melindungi data penting. Belum ada deteksi liveness, sehingga foto wajah di layar masih berpotensi menipu sistem.
+  </div>
+  <div class="box rv" style="margin-top:14px">
+   Rencana pengembangan: deteksi kedip atau tengok kepala, penyimpanan akun di server, dan halaman profil.
+  </div>
+ </section>
+
+ <footer>© FaceGate · Halaman uji verifikasi wajah</footer></div>
 
 <!-- GAME -->
 <div class="view hide" id="v-game">
@@ -158,11 +314,6 @@ for (let i = 1; i &lt;= 3; i++) console.log(i);</pre></div>
  <div class="tile" style="margin-top:12px"><h3>📅 Hitung Hari</h3><p>Pilih tanggal, lihat selisihnya dari hari ini.</p><input id="tgl" type="date"><button onclick="hari()">Hitung</button><div class="out2" id="hario"></div></div>
  <div class="tile" style="margin-top:12px"><h3>🔑 Pembuat Sandi</h3><p>Sandi acak 14 karakter.</p><button onclick="sandi()">Buat Sandi</button><div class="out2" id="sandio" style="word-break:break-all"></div></div></div>
 
-<!-- TENTANG -->
-<div class="view hide" id="v-tentang"><h1>ℹ️ Tentang</h1>
- <div class="tile"><p>Website ini dibuat untuk menguji sistem verifikasi wajah dan sandi. Semua pengecekan berjalan di browser, jadi cocok untuk percobaan, tetapi belum dirancang untuk melindungi data penting. Belum ada deteksi liveness, sehingga foto wajah di layar masih berpotensi menipu sistem.</p></div>
- <div class="tile" style="margin-top:12px"><p>Rencana pengembangan: deteksi kedip atau tengok kepala, penyimpanan akun di server, dan halaman profil.</p></div></div>
-
 <!-- CREATOR -->
 <div class="view hide" id="v-creator">
  <h1>🧑‍🎨 Creator</h1>
@@ -171,110 +322,158 @@ for (let i = 1; i &lt;= 3; i++) console.log(i);</pre></div>
  <div class="tile" style="margin-top:12px"><h3>📚 Hobi &amp; Ketertarikan</h3>
   <p>Belajar pemrograman, membaca buku, tertarik pada sejarah dan filsafat (terutama yang berkaitan dengan ilmu humaniora), serta tertarik pada seni.</p></div>
  <div class="quote">❝ aku cinta mi corazon, Velicia ❞</div>
-
- <h3>🗺️ Peta Nusantara</h3>
- <div class="map"><svg viewBox="0 0 300 130">
-  <g fill="#8b5a2b" stroke="#2a1a0e" stroke-width="1.5">
-  <path d="M20 20l40 15 15 30-10 12-30-25z"/><path d="M85 85l50 4 25-1 8 8-50 2-30-4z"/>
-  <path d="M105 25q30-12 50 5 8 25-10 38-25 4-40-12z"/><path d="M175 30l25-8 12 12-14 10 10 14-18 4-10-18z"/>
-  <path d="M232 52l35-8 25 20-30 10-20-4z"/><path d="M225 90l20 4-5 10z"/></g>
-  <text x="8" y="14" font-size="9" fill="#2a1a0e">Sumatra</text><text x="92" y="100" font-size="9" fill="#2a1a0e">Jawa</text>
-  <text x="112" y="22" font-size="9" fill="#2a1a0e">Kalimantan</text><text x="176" y="20" font-size="9" fill="#2a1a0e">Sulawesi</text>
-  <text x="246" y="42" font-size="9" fill="#2a1a0e">Papua</text>
-  <g stroke="#2a1a0e" fill="none"><circle cx="270" cy="105" r="14"/><path d="M270 91v28M256 105h28"/></g></svg>
-  <p class="sub" style="font-size:13px">Peta sederhana (tidak sesuai skala). Jawa Tengah ada di tengah Pulau Jawa.</p></div>
-
- <h3>🏛️ Bangunan Bersejarah</h3>
- <div class="stk">
-  <div><svg viewBox="0 0 100 80"><g fill="#8b5a2b" stroke="#2a1a0e"><rect x="10" y="62" width="80" height="10"/><rect x="18" y="52" width="64" height="10"/><rect x="26" y="42" width="48" height="10"/><rect x="34" y="32" width="32" height="10"/><path d="M42 32q8-22 16 0z"/></g></svg>Borobudur</div>
-  <div><svg viewBox="0 0 100 80"><g fill="#8b5a2b" stroke="#2a1a0e"><rect x="15" y="40" width="70" height="32"/><path d="M15 40l15-15h40l15 15z"/><rect x="42" y="50" width="16" height="22" fill="#f3e7cf"/></g></svg>Rumah Kolonial</div>
-  <div><svg viewBox="0 0 100 80"><g fill="#8b5a2b" stroke="#2a1a0e"><rect x="44" y="20" width="12" height="52"/><rect x="36" y="64" width="28" height="8"/><circle cx="50" cy="14" r="8" fill="#d9a441"/></g></svg>Monas</div>
-  <div><svg viewBox="0 0 100 80"><g fill="#8b5a2b" stroke="#2a1a0e"><path d="M8 72L50 14l42 58z"/><path d="M30 72l20-34 20 34z" fill="#c9a66b"/></g></svg>Piramida</div>
-  <div><svg viewBox="0 0 100 80"><g fill="#8b5a2b" stroke="#2a1a0e"><path d="M10 72V36q40-20 80 0v36z"/><g fill="#f3e7cf"><rect x="22" y="44" width="10" height="28"/><rect x="45" y="44" width="10" height="28"/><rect x="68" y="44" width="10" height="28"/></g></g></svg>Colosseum</div>
-  <div><svg viewBox="0 0 100 80"><g fill="#8b5a2b" stroke="#2a1a0e"><path d="M50 12L38 72h24z"/><path d="M20 72q30-30 60 0z" fill="#c9a66b"/></g></svg>Gunung Api</div>
- </div>
-
- <h3 style="margin-top:20px">🧑‍🏫 Tokoh (ilustrasi bergaya, bukan potret)</h3>
- <div class="stk">
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="18" fill="#c9a66b" stroke="#2a1a0e"/><path d="M20 90q30-40 60 0z" fill="#8b5a2b" stroke="#2a1a0e"/><path d="M30 28q20-22 40 0z" fill="#2a1a0e"/></svg>Kartini</div>
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="18" fill="#c9a66b" stroke="#2a1a0e"/><path d="M20 90q30-40 60 0z" fill="#2a1a0e"/><rect x="34" y="20" width="32" height="8" fill="#2a1a0e"/></svg>Soekarno</div>
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="18" fill="#c9a66b" stroke="#2a1a0e"/><path d="M20 90q30-40 60 0z" fill="#fff" stroke="#2a1a0e"/><path d="M32 52q18 30 36 0z" fill="#e8e0d0"/></svg>Socrates</div>
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="18" fill="#c9a66b" stroke="#2a1a0e"/><path d="M20 90q30-40 60 0z" fill="#6b4423"/><path d="M32 24q18-14 36 0v6H32z" fill="#d9a441"/></svg>Raja Jawa</div>
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="18" fill="#c9a66b" stroke="#2a1a0e"/><path d="M20 90q30-40 60 0z" fill="#3a3a3a"/><path d="M30 26h40l-5-14H35z" fill="#2a1a0e"/></svg>Pelaut VOC</div>
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="18" fill="#c9a66b" stroke="#2a1a0e"/><path d="M20 90q30-40 60 0z" fill="#a0522d"/><path d="M32 22h36v8H32z" fill="#fff" stroke="#2a1a0e"/></svg>Pangeran Diponegoro</div>
- </div>
-
- <h3 style="margin-top:20px">🧭 Stiker</h3>
- <div class="stk">
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#e8d5b0" stroke="#2a1a0e" stroke-width="3"/><path d="M50 18l8 32-8 32-8-32z" fill="#8b1a1a"/><path d="M18 50l32-8 32 8-32 8z" fill="#2a1a0e" opacity=".5"/></svg>Kompas</div>
-  <div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#c9a66b" stroke="#2a1a0e" stroke-width="3"/><path d="M20 40q15-12 28 0t18 18M60 24q10 6 8 18" fill="none" stroke="#2a1a0e" stroke-width="3"/></svg>Bola Dunia</div>
-  <div><svg viewBox="0 0 100 100"><path d="M20 20h60v60H20z" fill="#e8d5b0" stroke="#2a1a0e" stroke-width="3"/><path d="M30 30h40M30 45h40M30 60h26" stroke="#2a1a0e" stroke-width="3"/></svg>Naskah Kuno</div>
- </div>
+ <div class="tile" style="margin-top:12px"><h3>🌏 Asal-usul</h3><p>Lahir dan tumbuh di Indonesia, berakar dari Jawa Tengah, tanah keraton, candi, batik, dan gamelan. Di dalam darahnya mengalir juga garis keturunan Belanda, jejak panjang pertemuan dua dunia yang membentuk sejarah Nusantara.</p></div>
+ <div class="tile" style="margin-top:12px"><h3>🏛️ Sejarah</h3><p>Sejarah adalah cara kita bercakap dengan masa lalu. Dari prasasti dan candi sampai arsip kolonial, setiap peninggalan menyimpan cerita tentang bagaimana manusia hidup, berkuasa, melawan, dan bermimpi.</p><p>Menengok sejarah membuat kita memahami mengapa dunia hari ini tampak seperti sekarang.</p></div>
+ <div class="tile" style="margin-top:12px"><h3>🧠 Filsafat &amp; Humaniora</h3><p>Humaniora (sastra, bahasa, sejarah, filsafat, seni) mempelajari apa artinya menjadi manusia. Filsafat mengajarkan untuk bertanya sebelum menjawab: apa yang benar, baik, dan indah?</p><p>Di zaman teknologi, pertanyaan-pertanyaan itu justru makin penting.</p></div>
+ <div class="tile" style="margin-top:12px"><h3>🎨 Seni</h3><p>Seni menjadi jembatan antara logika dan rasa. Kode bisa rapi seperti struktur candi, dan sebuah antarmuka bisa seindah lukisan, keduanya lahir dari ketelitian dan imajinasi.</p></div>
+ <div class="tile" style="margin-top:12px"><h3>💌 Catatan</h3><p>Latar belakang halaman ini (peta Nusantara, bangunan, tokoh, kompas, dan bola dunia) adalah ilustrasi bergaya, bukan peta atau potret asli. Terima kasih sudah berkunjung!</p></div>
 </div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
 <script>
-const MODEL_URL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model/';
-const THRESHOLD=0.5;
-const $=id=>document.getElementById(id);
-const msg=(t,ok)=>{$('msg').textContent=t;$('msg').style.color=ok?'#4ade80':'#f87171'};
-const getUsers=()=>{try{return JSON.parse(localStorage.getItem('users')||'{}')}catch(e){return{}}};
-const saveUsers=u=>localStorage.setItem('users',JSON.stringify(u));
-async function hash(pw,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model/';
+const THRESHOLD = 0.5; // makin kecil = makin ketat
+const $ = id => document.getElementById(id);
+const msg = (t, ok) => { $('msg').textContent = t; $('msg').style.color = ok ? '#4ade80' : '#f87171'; };
 
-async function mintaKamera(){
- $('btnCam').disabled=true;
- try{$('v').srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}
- catch(e){$('btnCam').disabled=false;msg('Akses kamera ditolak. Izinkan kamera di browser untuk melanjutkan.',false);return}
- msg('Memuat model pengenalan wajah...',true);
- try{await Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)])}
- catch(e){msg('Gagal memuat model. Cek koneksi internet lalu muat ulang halaman.',false);return}
- $('step1').classList.add('hide');$('step2').classList.remove('hide');msg('Kamera aktif. Isi data lalu verifikasi.',true);
+// ---------- Penyimpanan (di browser perangkat ini saja) ----------
+const getUsers = () => { try { return JSON.parse(localStorage.getItem('users') || '{}'); } catch (e) { return {}; } };
+const saveUsers = u => localStorage.setItem('users', JSON.stringify(u));
+
+async function hash(pw, salt) {
+  const data = new TextEncoder().encode(salt + pw);
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
-async function ambilWajah(){
- const h=await faceapi.detectAllFaces($('v'),new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:0.5})).withFaceLandmarks().withFaceDescriptors();
- if(h.length===0)throw new Error('Wajah tidak terdeteksi. Pastikan wajah terlihat jelas.');
- if(h.length>1)throw new Error('Terdeteksi lebih dari satu wajah.');
- return h[0].descriptor;
-}
-async function proses(mode){
- const username=$('u').value.trim(),password=$('p').value;
- if(username.length<3||password.length<6)return msg('Username min. 3 karakter, sandi min. 6 karakter.',false);
- $('btnLogin').disabled=$('btnReg').disabled=true;msg('Memproses...',true);
- try{
-  const users=getUsers();
-  if(mode==='register'){
-   if(users[username])throw new Error('Username sudah dipakai.');
-   const d=await ambilWajah(),salt=crypto.randomUUID();
-   users[username]={salt,pw:await hash(password,salt),face:Array.from(d)};saveUsers(users);
-   msg('Pendaftaran berhasil. Silakan verifikasi.',true);
-  }else{
-   const gagal=new Error('Verifikasi gagal.'),u=users[username];
-   if(!u||(await hash(password,u.salt))!==u.pw)throw gagal;
-   const d=await ambilWajah();
-   if(faceapi.euclideanDistance(d,new Float32Array(u.face))>THRESHOLD)throw gagal;
-   sessionStorage.setItem('user',username);tampilkanHome();
+
+// ---------- Langkah 1: akses kamera + muat model ----------
+async function mintaKamera() {
+  $('btnCam').disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+    $('v').srcObject = stream;
+  } catch (e) {
+    $('btnCam').disabled = false;
+    msg('Akses kamera ditolak. Izinkan kamera di browser untuk melanjutkan.', false);
+    return;
   }
- }catch(e){msg(e.message,false)}
- $('btnLogin').disabled=$('btnReg').disabled=false;
+  msg('Memuat model pengenalan wajah...', true);
+  try {
+    await Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+      faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+      faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
+    ]);
+  } catch (e) {
+    msg('Gagal memuat model. Cek koneksi internet lalu muat ulang halaman.', false);
+    return;
+  }
+  $('step1').classList.add('hide');
+  $('step2').classList.remove('hide');
+  msg('Kamera aktif. Isi data lalu verifikasi.', true);
 }
 
-function tampilkanHome(){
- const s=$('v').srcObject;if(s)s.getTracks().forEach(t=>t.stop());
- $('who').textContent=sessionStorage.getItem('user');
- $('gate').classList.add('hide');$('home').classList.remove('hide');
- document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>buka(b.dataset.v)));
+// ---------- Ambil embedding wajah dari kamera ----------
+async function ambilWajah() {
+  const opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+  const hasil = await faceapi.detectAllFaces($('v'), opts).withFaceLandmarks().withFaceDescriptors();
+  if (hasil.length === 0) throw new Error('Wajah tidak terdeteksi. Pastikan wajah terlihat jelas.');
+  if (hasil.length > 1) throw new Error('Terdeteksi lebih dari satu wajah.');
+  return hasil[0].descriptor; // Float32Array(128)
 }
-function buka(v){
- document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hide',x.id!=='v-'+v));
- document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- document.body.classList.toggle('vint',v==='creator');
- window.scrollTo(0,0);
- if(v==='fitur')hitungAngka();
-}
-function keluar(){sessionStorage.removeItem('user');location.reload()}
 
+// ---------- Daftar & Login ----------
+async function proses(mode) {
+  const username = $('u').value.trim(), password = $('p').value;
+  if (username.length < 3 || password.length < 6) {
+    return msg('Username min. 3 karakter, sandi min. 6 karakter.', false);
+  }
+  $('btnLogin').disabled = $('btnReg').disabled = true;
+  msg('Memproses...', true);
+  try {
+    const users = getUsers();
+
+    if (mode === 'register') {
+      if (users[username]) throw new Error('Username sudah dipakai.');
+      const desc = await ambilWajah();
+      const salt = crypto.randomUUID();
+      users[username] = { salt, pw: await hash(password, salt), face: Array.from(desc) };
+      saveUsers(users);
+      msg('Pendaftaran berhasil. Silakan verifikasi.', true);
+    } else {
+      const gagal = new Error('Verifikasi gagal.');
+      const u = users[username];
+      if (!u || (await hash(password, u.salt)) !== u.pw) throw gagal;
+      const desc = await ambilWajah();
+      const jarak = faceapi.euclideanDistance(desc, new Float32Array(u.face));
+      if (jarak > THRESHOLD) throw gagal;
+      sessionStorage.setItem('user', username);
+      tampilkanHome();
+    }
+  } catch (e) {
+    msg(e.message, false);
+  }
+  $('btnLogin').disabled = $('btnReg').disabled = false;
+}
+
+// ---------- Beranda ----------
+function tampilkanHome() {
+  const stream = $('v').srcObject;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  $('who').textContent = sessionStorage.getItem('user');
+  $('gate').classList.add('hide');
+  $('home').classList.remove('hide');
+  window.scrollTo(0, 0);
+  aktifkanBeranda();
+}
+function keluar() {
+  sessionStorage.removeItem('user');
+  location.reload();
+}
+
+let berandaAktif = false;
+function aktifkanBeranda() {
+  if (berandaAktif) return;
+  berandaAktif = true;
+  document.body.dataset.v = 'beranda';
+
+  document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => buka(b.dataset.k)));
+  const SECK = {'s-beranda':'beranda','s-menu':'beranda','s-fitur':'fitur','s-cara':'cara','s-galeri':'galeri','s-tentang':'tentang'};
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && document.body.dataset.v === 'beranda') setOn(SECK[e.target.id]);
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('#v-beranda section').forEach(x => spy.observe(x));
+
+  // Elemen muncul saat digeser + hitung naik untuk angka
+  const rv = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const n = e.target.querySelector('[data-c]');
+    if (n) hitung(n);
+    rv.unobserve(e.target);
+  }), { threshold: .2 });
+  document.querySelectorAll('.rv').forEach(el => rv.observe(el));
+}
+function hitung(el) {
+  const akhir = +el.dataset.c, s = el.dataset.s || '', t0 = performance.now();
+  (function f(t) {
+    const p = Math.min((t - t0) / 1200, 1);
+    el.textContent = Math.round(akhir * p) + s;
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
+
+const SEC={beranda:'s-beranda',fitur:'s-fitur',cara:'s-cara',galeri:'s-galeri',tentang:'s-tentang'};
+function setOn(k){document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+function buka(k){
+ const sec=k in SEC, v=sec?'beranda':k;
+ document.querySelectorAll('#home > [id^="v-"]').forEach(x=>x.classList.toggle('hide',x.id!=='v-'+v));
+ document.body.dataset.v=v;document.body.classList.toggle('vint',v==='creator');setOn(k);
+ if(sec)setTimeout(()=>document.getElementById(SEC[k]).scrollIntoView({behavior:'smooth'}),40);else window.scrollTo(0,0);
+}
 /* GAME */
 let rahasia=Math.ceil(Math.random()*20),coba=0;
 function tebak(){
@@ -302,14 +501,14 @@ function jalan(){
  $('co').textContent=out.join('\n')||'(tidak ada output)';
 }
 
-function gi(t){document.getElementById('gi').textContent=t}
 function kalk(){const e=$('kal').value;if(!/^[0-9+\-*\/().%\s]+$/.test(e)){$('kalo').textContent='Hanya angka dan + - * / ( )';return}
  try{$('kalo').textContent='= '+new Function('return '+e)()}catch(x){$('kalo').textContent='Hitungan tidak valid'}}
 function hari(){const v=$('tgl').value;if(!v)return;const d=Math.round((new Date(v)-new Date(new Date().toDateString()))/864e5);
  $('hario').textContent=d===0?'Itu hari ini!':d>0?d+' hari lagi':Math.abs(d)+' hari yang lalu'}
 function sandi(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';const a=crypto.getRandomValues(new Uint8Array(14));
  $('sandio').textContent=Array.from(a,x=>c[x%c.length]).join('')}
-function hitungAngka(){document.querySelectorAll('#v-fitur [data-c]').forEach(el=>{const a=+el.dataset.c,s=el.dataset.s||'',t0=performance.now();
- (function f(t){const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(a*p)+s;if(p<1)requestAnimationFrame(f)})(t0)})}
-if(sessionStorage.getItem('user'))tampilkanHome();
-</script></body></html>
+
+if (sessionStorage.getItem('user')) tampilkanHome();
+</script>
+</body>
+</html>
