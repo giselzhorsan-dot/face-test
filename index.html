@@ -126,6 +126,10 @@ body[data-v=creator] nav{background:rgba(243,231,207,.94)}
 pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:auto;font-size:13px}
 .tl{border-left:3px solid var(--line);margin-left:8px;padding-left:16px}.tl p{margin:0 0 14px;line-height:1.6;color:var(--txt);font-size:15px}
 .quote{border:2px double var(--line);border-radius:12px;padding:18px;text-align:center;font-style:italic;font-size:19px;margin:16px 0;background:var(--card)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:8px}
+.mini .sq{min-height:0;aspect-ratio:auto;padding:12px 4px;border-radius:14px}
+.mini .big{font-size:26px}.mini h3{font-size:13px;margin:4px 0 0!important}.mini p{display:none}
+.mini .led{border-radius:16px}.mini .led>.sq{border-radius:13px}
 </style>
 </head>
 <body>
@@ -203,7 +207,7 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
   <p style="margin-top:22px"><button class="cta" data-k="fitur">Jelajahi fitur ↓</button></p>
  </section>
 
- <section id="s-menu" style="padding-top:20px"><span class="tag">Menu</span><h2>Jelajahi menu</h2><p class="sub">Ketuk salah satu kotak.</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="tile sq" data-k="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji</p></button><button class="tile sq" data-k="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-k="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-k="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-k="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-k="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator &amp; sandi</p></button><button class="tile sq" data-k="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang web ini</p></button><div class="led" data-k="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></section>
+ <section id="s-menu" style="padding-top:20px"><span class="tag">Menu</span><h2>Jelajahi menu</h2><p class="sub">Ketuk salah satu kotak.</p><div class="mini"><button class="tile sq" data-k="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji</p></button><button class="tile sq" data-k="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-k="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-k="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-k="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-k="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator &amp; sandi</p></button><button class="tile sq" data-k="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang web ini</p></button><div class="led" data-k="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></section>
 
  <!-- Fitur -->
  <section id="s-fitur">
@@ -272,7 +276,7 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
   </div>
  </section>
 
- <footer>© FaceGate · Halaman uji verifikasi wajah</footer></div>
+ <footer>© FaceGate · Halaman uji verifikasi wajah · v3</footer></div>
 
 <!-- GAME -->
 <div class="view hide" id="v-game">
