@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verifikasi Wajah</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;justify-content:center;padding:24px;margin:0}
+ .card{background:#1e293b;border-radius:16px;padding:24px;width:100%;max-width:420px;box-sizing:border-box}
+ h2{margin-top:0}
+ .vwrap{position:relative}
+ video{width:100%;border-radius:12px;background:#000;transform:scaleX(-1);display:block}
+ input,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:0;font-size:16px;box-sizing:border-box}
+ button{background:#3b82f6;color:#fff;cursor:pointer}
+ button.alt{background:#475569}
+ button.out{background:#ef4444}
+ button:disabled{opacity:.5}
+ #msg{margin-top:12px;min-height:22px}
+ .hide{display:none}
+ #home{text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+
+ <div id="gate">
+  <h2>🔐 Verifikasi Wajah</h2>
+
+  <div id="step1">
+   <p>Website ini membutuhkan akses kamera untuk memverifikasi wajah kamu.</p>
+   <button id="btnCam" onclick="mintaKamera()">Izinkan Akses Kamera</button>
+  </div>
+
+  <div id="step2" class="hide">
+   <div class="vwrap"><video id="v" autoplay playsinline muted></video></div>
+   <input id="u" placeholder="Username" autocomplete="username">
+   <input id="p" type="password" placeholder="Sandi" autocomplete="current-password">
+   <button id="btnLogin" onclick="proses('login')">Verifikasi &amp; Masuk</button>
+   <button id="btnReg" class="alt" onclick="proses('register')">Daftarkan Wajah Baru</button>
+  </div>
+
+  <div id="msg"></div>
+ </div>
+
+ <div id="home" class="hide">
+  <h1>✅ Verifikasi Berhasil</h1>
+  <p>Selamat datang, <b id="who"></b>! Ini beranda website.</p>
+  <button class="out" onclick="keluar()">Keluar</button>
+ </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+<script>
+const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model/';
+const THRESHOLD = 0.5; // makin kecil = makin ketat
+const $ = id => document.getElementById(id);
+const msg = (t, ok) => { $('msg').textContent = t; $('msg').style.color = ok ? '#4ade80' : '#f87171'; };
+
+// ---------- Penyimpanan (di browser perangkat ini saja) ----------
+const getUsers = () => { try { return JSON.parse(localStorage.getItem('users') || '{}'); } catch (e) { return {}; } };
+const saveUsers = u => localStorage.setItem('users', JSON.stringify(u));
+
+async function hash(pw, salt) {
+  const data = new TextEncoder().encode(salt + pw);
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---------- Langkah 1: akses kamera + muat model ----------
+async function mintaKamera() {
+  $('btnCam').disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+    $('v').srcObject = stream;
+  } catch (e) {
+    $('btnCam').disabled = false;
+    msg('Akses kamera ditolak. Izinkan kamera di browser untuk melanjutkan.', false);
+    return;
+  }
+  msg('Memuat model pengenalan wajah...', true);
+  try {
+    await Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+      faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+      faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
+    ]);
+  } catch (e) {
+    msg('Gagal memuat model. Cek koneksi internet lalu muat ulang halaman.', false);
+    return;
+  }
+  $('step1').classList.add('hide');
+  $('step2').classList.remove('hide');
+  msg('Kamera aktif. Isi data lalu verifikasi.', true);
+}
+
+// ---------- Ambil embedding wajah dari kamera ----------
+async function ambilWajah() {
+  const opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+  const hasil = await faceapi.detectAllFaces($('v'), opts).withFaceLandmarks().withFaceDescriptors();
+  if (hasil.length === 0) throw new Error('Wajah tidak terdeteksi. Pastikan wajah terlihat jelas.');
+  if (hasil.length > 1) throw new Error('Terdeteksi lebih dari satu wajah.');
+  return hasil[0].descriptor; // Float32Array(128)
+}
+
+// ---------- Daftar & Login ----------
+async function proses(mode) {
+  const username = $('u').value.trim(), password = $('p').value;
+  if (username.length < 3 || password.length < 6) {
+    return msg('Username min. 3 karakter, sandi min. 6 karakter.', false);
+  }
+  $('btnLogin').disabled = $('btnReg').disabled = true;
+  msg('Memproses...', true);
+  try {
+    const users = getUsers();
+
+    if (mode === 'register') {
+      if (users[username]) throw new Error('Username sudah dipakai.');
+      const desc = await ambilWajah();
+      const salt = crypto.randomUUID();
+      users[username] = { salt, pw: await hash(password, salt), face: Array.from(desc) };
+      saveUsers(users);
+      msg('Pendaftaran berhasil. Silakan verifikasi.', true);
+    } else {
+      const gagal = new Error('Verifikasi gagal.');
+      const u = users[username];
+      if (!u || (await hash(password, u.salt)) !== u.pw) throw gagal;
+      const desc = await ambilWajah();
+      const jarak = faceapi.euclideanDistance(desc, new Float32Array(u.face));
+      if (jarak > THRESHOLD) throw gagal;
+      sessionStorage.setItem('user', username);
+      tampilkanHome();
+    }
+  } catch (e) {
+    msg(e.message, false);
+  }
+  $('btnLogin').disabled = $('btnReg').disabled = false;
+}
+
+// ---------- Beranda ----------
+function tampilkanHome() {
+  const stream = $('v').srcObject;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  $('who').textContent = sessionStorage.getItem('user');
+  $('gate').classList.add('hide');
+  $('home').classList.remove('hide');
+}
+function keluar() {
+  sessionStorage.removeItem('user');
+  location.reload();
+}
+if (sessionStorage.getItem('user')) tampilkanHome();
+</script>
+</body>
+</html>
