@@ -5,25 +5,105 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Verifikasi Wajah</title>
 <style>
- body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;justify-content:center;padding:24px;margin:0}
- .card{background:#1e293b;border-radius:16px;padding:24px;width:100%;max-width:420px;box-sizing:border-box}
- h2{margin-top:0}
- .vwrap{position:relative}
+ :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--blue:#3b82f6;--cyan:#22d3ee;--pink:#f472b6;--green:#4ade80}
+ *{box-sizing:border-box}
+ html{scroll-behavior:smooth}
+ body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+ .hide{display:none!important}
+
+ /* ---------- GERBANG VERIFIKASI ---------- */
+ .gatewrap{min-height:100vh;display:flex;justify-content:center;padding:24px}
+ .card{background:var(--card);border-radius:16px;padding:24px;width:100%;max-width:420px;height:fit-content}
+ .card h2{margin-top:0}
  video{width:100%;border-radius:12px;background:#000;transform:scaleX(-1);display:block}
- input,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:0;font-size:16px;box-sizing:border-box}
- button{background:#3b82f6;color:#fff;cursor:pointer}
+ input,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:0;font-size:16px}
+ button{background:var(--blue);color:#fff;cursor:pointer}
  button.alt{background:#475569}
  button.out{background:#ef4444}
  button:disabled{opacity:.5}
  #msg{margin-top:12px;min-height:22px}
- .hide{display:none}
- #home{text-align:center}
+
+ /* ---------- BERANDA ---------- */
+ #home{scroll-padding-top:70px}
+ nav{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 14px}
+ .brand{font-weight:700;white-space:nowrap;margin-right:6px}
+ .menu{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+ .menu::-webkit-scrollbar{display:none}
+ .menu button{width:auto;margin:0;padding:8px 14px;background:transparent;color:var(--mut);border-radius:999px;font-size:14px;white-space:nowrap}
+ .menu button.on{background:var(--blue);color:#fff}
+ nav .out{width:auto;margin:0;padding:8px 14px;font-size:14px}
+
+ section{padding:56px 20px;max-width:900px;margin:0 auto}
+ section h2{font-size:26px;margin:0 0 8px}
+ .sub{color:var(--mut);margin:0 0 28px;line-height:1.6}
+ .tag{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--cyan);text-transform:uppercase;margin-bottom:8px}
+
+ /* hero */
+ .hero{position:relative;text-align:center;padding-top:40px;overflow:hidden}
+ .hero h1{font-size:32px;line-height:1.2;margin:10px 0}
+ .grad{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+ .hero p{color:var(--mut);line-height:1.7;max-width:520px;margin:0 auto 20px}
+ .hero svg.art{width:220px;max-width:70%;margin:10px auto 0;display:block;position:relative;z-index:1}
+ .cta{display:inline-block;width:auto;padding:12px 24px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--cyan));font-weight:600}
+ .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:float 7s ease-in-out infinite}
+ .b1{width:90px;height:90px;background:var(--blue);left:-20px;top:70px}
+ .b2{width:50px;height:50px;background:var(--pink);right:18px;top:30px;animation-delay:-2s}
+ .b3{width:70px;height:70px;border:6px solid var(--cyan);background:transparent;right:-14px;bottom:60px;animation-delay:-4s}
+ .b4{width:26px;height:26px;background:var(--green);left:30px;bottom:50px;animation-delay:-1s}
+ .tri{position:absolute;left:14%;top:12px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid var(--cyan);opacity:.6;animation:float 6s ease-in-out infinite}
+ @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}}
+
+ /* fitur */
+ .grid{display:grid;gap:14px}
+ .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+ .item svg{width:44px;height:44px;margin-bottom:10px}
+ .item h3{margin:0 0 6px;font-size:18px}
+ .item p{margin:0;color:var(--mut);line-height:1.6;font-size:15px}
+
+ /* langkah */
+ .steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:14px}
+ .steps li{position:relative;padding:0 0 26px 28px}
+ .steps li::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+ .steps b{display:block;margin-bottom:4px}
+ .steps span{color:var(--mut);line-height:1.6;font-size:15px}
+
+ /* statistik */
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .stat{background:var(--card);border-radius:16px;padding:20px;text-align:center;border:1px solid var(--line)}
+ .stat .n{font-size:34px;font-weight:800}
+ .stat .l{color:var(--mut);font-size:13px;margin-top:4px}
+
+ /* galeri */
+ .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .tile{border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+ .tile svg{width:62%;height:62%}
+ .tile small{position:absolute;bottom:10px;left:12px;font-weight:600;font-size:13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+ .t1{background:linear-gradient(135deg,#2563eb,#22d3ee)}
+ .t2{background:linear-gradient(135deg,#db2777,#f59e0b)}
+ .t3{background:linear-gradient(135deg,#059669,#22d3ee)}
+ .t4{background:linear-gradient(135deg,#7c3aed,#f472b6)}
+
+ /* kontak */
+ .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;line-height:1.7;color:var(--mut)}
+ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 20px 50px;border-top:1px solid var(--line)}
+
+ /* animasi muncul */
+ .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+ .rv.in{opacity:1;transform:none}
+
+ @media(min-width:700px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .hero h1{font-size:44px}
+ }
 </style>
 </head>
 <body>
-<div class="card">
 
- <div id="gate">
+<!-- ============ GERBANG VERIFIKASI ============ -->
+<div id="gate" class="gatewrap">
+ <div class="card">
   <h2>🔐 Verifikasi Wajah</h2>
 
   <div id="step1">
@@ -32,7 +112,7 @@
   </div>
 
   <div id="step2" class="hide">
-   <div class="vwrap"><video id="v" autoplay playsinline muted></video></div>
+   <video id="v" autoplay playsinline muted></video>
    <input id="u" placeholder="Username" autocomplete="username">
    <input id="p" type="password" placeholder="Sandi" autocomplete="current-password">
    <button id="btnLogin" onclick="proses('login')">Verifikasi &amp; Masuk</button>
@@ -41,13 +121,112 @@
 
   <div id="msg"></div>
  </div>
+</div>
 
- <div id="home" class="hide">
-  <h1>✅ Verifikasi Berhasil</h1>
-  <p>Selamat datang, <b id="who"></b>! Ini beranda website.</p>
+<!-- ============ BERANDA ============ -->
+<div id="home" class="hide">
+ <nav>
+  <span class="brand">🛡️ FaceGate</span>
+  <div class="menu" id="menu">
+   <button data-t="s-beranda" class="on">Beranda</button>
+   <button data-t="s-fitur">Fitur</button>
+   <button data-t="s-cara">Cara Kerja</button>
+   <button data-t="s-galeri">Galeri</button>
+   <button data-t="s-tentang">Tentang</button>
+  </div>
   <button class="out" onclick="keluar()">Keluar</button>
- </div>
+ </nav>
 
+ <!-- Beranda -->
+ <section id="s-beranda" class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="tri"></span>
+  <span class="tag">Verifikasi berhasil ✅</span>
+  <h1>Selamat datang,<br><span class="grad" id="who"></span></h1>
+  <p>Wajah dan sandimu cocok. Kamu sudah masuk ke area yang hanya bisa dibuka lewat verifikasi wajah. Geser ke bawah untuk menjelajahi halaman ini.</p>
+  <svg class="art" viewBox="0 0 200 220" aria-hidden="true">
+   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+   <g fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round">
+    <path d="M20 60V30a10 10 0 0 1 10-10h30"/><path d="M140 20h30a10 10 0 0 1 10 10v30"/>
+    <path d="M180 160v30a10 10 0 0 1-10 10h-30"/><path d="M60 200H30a10 10 0 0 1-10-10v-30"/>
+   </g>
+   <circle cx="100" cy="100" r="46" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+   <circle cx="84" cy="94" r="6" fill="#e2e8f0"/><circle cx="116" cy="94" r="6" fill="#e2e8f0"/>
+   <path d="M84 118q16 14 32 0" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+   <rect x="30" y="98" width="140" height="4" rx="2" fill="#22d3ee" opacity=".85">
+    <animateTransform attributeName="transform" type="translate" values="0 -60;0 60;0 -60" dur="3s" repeatCount="indefinite"/>
+   </rect>
+  </svg>
+  <p style="margin-top:22px"><button class="cta" data-t="s-fitur">Jelajahi fitur ↓</button></p>
+ </section>
+
+ <!-- Fitur -->
+ <section id="s-fitur">
+  <span class="tag">Fitur</span>
+  <h2>Apa yang ada di sini</h2>
+  <p class="sub">Tiga lapisan sederhana yang diuji pada website ini.</p>
+  <div class="grid">
+   <div class="item rv">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><circle cx="24" cy="21" r="6"/><path d="M13 36c2-6 7-8 11-8s9 2 11 8"/></svg>
+    <h3>Pengenalan Wajah</h3><p>Wajahmu diubah menjadi 128 angka unik lalu dibandingkan saat login.</p>
+   </div>
+   <div class="item rv">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"><rect x="9" y="21" width="30" height="22" rx="5"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="32" r="3" fill="#f472b6"/></svg>
+    <h3>Sandi Terenkripsi</h3><p>Sandi tidak disimpan mentah, hanya hasil hash dengan salt acak.</p>
+   </div>
+   <div class="item rv">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg>
+    <h3>Data di Perangkat</h3><p>Tidak ada foto yang disimpan, dan tidak ada data yang dikirim ke server.</p>
+   </div>
+  </div>
+
+  <div class="stats" style="margin-top:22px">
+   <div class="stat rv"><div class="n grad" data-c="128">0</div><div class="l">angka per wajah</div></div>
+   <div class="stat rv"><div class="n grad" data-c="0">0</div><div class="l">foto disimpan</div></div>
+   <div class="stat rv"><div class="n grad" data-c="2">0</div><div class="l">faktor verifikasi</div></div>
+   <div class="stat rv"><div class="n grad" data-c="100" data-s="%">0</div><div class="l">diproses di HP</div></div>
+  </div>
+ </section>
+
+ <!-- Cara kerja -->
+ <section id="s-cara">
+  <span class="tag">Cara kerja</span>
+  <h2>Dari kamera sampai beranda</h2>
+  <p class="sub">Alur singkat yang baru saja kamu lewati.</p>
+  <ol class="steps">
+   <li class="rv" data-n="1"><b>Izin kamera</b><span>Browser meminta izinmu sebelum kamera menyala.</span></li>
+   <li class="rv" data-n="2"><b>Deteksi wajah</b><span>Model mencari tepat satu wajah di dalam bingkai kamera.</span></li>
+   <li class="rv" data-n="3"><b>Embedding</b><span>Wajah dirangkum menjadi vektor angka, bukan gambar.</span></li>
+   <li class="rv" data-n="4"><b>Pencocokan</b><span>Jarak vektor dengan data tersimpan dihitung, di bawah ambang batas berarti cocok.</span></li>
+   <li class="rv" data-n="5"><b>Masuk beranda</b><span>Sandi dan wajah sama-sama lolos, lalu halaman ini terbuka.</span></li>
+  </ol>
+ </section>
+
+ <!-- Galeri -->
+ <section id="s-galeri">
+  <span class="tag">Galeri</span>
+  <h2>Ilustrasi</h2>
+  <p class="sub">Beberapa objek bertema keamanan.</p>
+  <div class="gal">
+   <div class="tile t1 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 8v14c0 14-8 22-20 28C20 50 12 42 12 28V14z"/><path d="M22 32l8 8 14-16"/></svg><small>Perisai</small></div>
+   <div class="tile t2 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="18" width="52" height="34" rx="7"/><circle cx="32" cy="35" r="9"/><path d="M22 18l3-7h14l3 7"/></svg><small>Kamera</small></div>
+   <div class="tile t3 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="40" height="28" rx="6"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><circle cx="32" cy="42" r="4" fill="#fff"/></svg><small>Gembok</small></div>
+   <div class="tile t4 rv"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="16" opacity=".75"/><circle cx="32" cy="32" r="24" opacity=".5"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" opacity=".9"/></svg><small>Pemindai</small></div>
+  </div>
+ </section>
+
+ <!-- Tentang -->
+ <section id="s-tentang">
+  <span class="tag">Tentang</span>
+  <h2>Tentang website ini</h2>
+  <div class="box rv">
+   Website ini dibuat untuk menguji sistem verifikasi wajah dan sandi. Semua pengecekan berjalan di browser, jadi cocok untuk percobaan, tetapi belum dirancang untuk melindungi data penting. Belum ada deteksi liveness, sehingga foto wajah di layar masih berpotensi menipu sistem.
+  </div>
+  <div class="box rv" style="margin-top:14px">
+   Rencana pengembangan: deteksi kedip atau tengok kepala, penyimpanan akun di server, dan halaman profil.
+  </div>
+ </section>
+
+ <footer>© FaceGate · Halaman uji verifikasi wajah</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
@@ -144,11 +323,50 @@ function tampilkanHome() {
   $('who').textContent = sessionStorage.getItem('user');
   $('gate').classList.add('hide');
   $('home').classList.remove('hide');
+  window.scrollTo(0, 0);
+  aktifkanBeranda();
 }
 function keluar() {
   sessionStorage.removeItem('user');
   location.reload();
 }
+
+let berandaAktif = false;
+function aktifkanBeranda() {
+  if (berandaAktif) return;
+  berandaAktif = true;
+
+  // Menu: geser ke bagian yang dipilih
+  document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
+    $(b.dataset.t).scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  // Menu: tandai bagian yang sedang terlihat
+  const tombol = [...document.querySelectorAll('#menu button')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) tombol.forEach(b => b.classList.toggle('on', b.dataset.t === e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('#home section').forEach(s => spy.observe(s));
+
+  // Elemen muncul saat digeser + hitung naik untuk angka
+  const rv = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const n = e.target.querySelector('[data-c]');
+    if (n) hitung(n);
+    rv.unobserve(e.target);
+  }), { threshold: .2 });
+  document.querySelectorAll('.rv').forEach(el => rv.observe(el));
+}
+function hitung(el) {
+  const akhir = +el.dataset.c, s = el.dataset.s || '', t0 = performance.now();
+  (function f(t) {
+    const p = Math.min((t - t0) / 1200, 1);
+    el.textContent = Math.round(akhir * p) + s;
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
 if (sessionStorage.getItem('user')) tampilkanHome();
 </script>
 </body>
