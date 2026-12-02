@@ -110,7 +110,7 @@ body[data-v=koding]{--bg:#06121f;--card:rgba(10,32,54,.86);--ac:#0891b2;--line:#
 body[data-v=koding] #bg{background:radial-gradient(circle at 10% 20%,rgba(34,211,238,.22),transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110'%3E%3Ctext x='6' y='34' font-size='20' fill='cyan' opacity='.18' font-family='monospace'%3E%7B %7D%3C/text%3E%3Ctext x='70' y='74' font-size='20' fill='cyan' opacity='.18' font-family='monospace'%3E%3C/%3E%3C/text%3E%3Ctext x='20' y='100' font-size='16' fill='lime' opacity='.15' font-family='monospace'%3E0110%3C/text%3E%3C/svg%3E")}
 body[data-v=alat]{--bg:#042f2e;--card:rgba(6,64,62,.86);--ac:#0d9488;--line:#0f766e}
 body[data-v=alat] #bg{background:linear-gradient(rgba(45,212,191,.12) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(45,212,191,.12) 1px,transparent 1px) 0 0/34px 34px,radial-gradient(circle at 85% 15%,rgba(45,212,191,.3),transparent 45%)}
-body[data-v=creator]{--bg:#f3e7cf;--card:rgba(232,213,176,.88);--txt:#2a1a0e;--mut:#5b4128;--line:#6b4423;--ac:#6b4423;font-family:Georgia,serif}
+body[data-v=creator]{--bg:#f3e7cf;--card:rgba(232,213,176,.74);--txt:#2a1a0e;--mut:#5b4128;--line:#6b4423;--ac:#6b4423;font-family:Georgia,serif}
 body[data-v=creator] nav{background:rgba(243,231,207,.94)}
 .view{max-width:900px;margin:0 auto;padding:28px 18px 60px;min-height:130vh}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.6}
@@ -130,6 +130,18 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
 .mini .sq{min-height:0;aspect-ratio:auto;padding:12px 4px;border-radius:14px}
 .mini .big{font-size:26px}.mini h3{font-size:13px;margin:4px 0 0!important}.mini p{display:none}
 .mini .led{border-radius:16px}.mini .led>.sq{border-radius:13px}
+
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk{margin:0;padding:12px;background:var(--card);color:var(--txt);border:2px solid var(--line);font-weight:700}
+.pk.js.on{border-color:#f7df1e;box-shadow:0 0 12px #f7df1e;background:#2b2a05;color:#f7df1e}
+.pk.py.on{border-color:#4b8bbe;box-shadow:0 0 12px #4b8bbe;background:#0d2236;color:#ffd43b}
+.ed{font-family:monospace;font-size:14px;background:#0b1220;color:#a5f3fc;min-height:140px}
+.holo{--hc:#f7df1e;position:relative;margin-top:12px;border-radius:14px;padding:10px 12px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,140,255,.05));border:1px solid var(--hc);box-shadow:0 0 18px var(--hc),inset 0 0 22px rgba(255,255,255,.05)}
+.holo[data-lang=py]{--hc:#4b8bbe}
+.holo::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(transparent,rgba(255,255,255,.14),transparent);animation:scan 3s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.holo-h{font:700 12px monospace;letter-spacing:.12em;color:var(--hc);margin-bottom:6px}
+.holo pre{background:transparent;color:#eafff8;margin:0;min-height:72px;white-space:pre-wrap;text-shadow:0 0 6px var(--hc)}
 </style>
 </head>
 <body>
@@ -138,8 +150,7 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
 <defs><radialGradient id="pg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#f7edd8"/><stop offset="1" stop-color="#dcc593"/></radialGradient></defs>
 <rect width="400" height="800" fill="url(#pg)"/>
 <rect x="8" y="8" width="384" height="784" fill="none" stroke="#6b4423" stroke-width="2" stroke-dasharray="6 4" opacity=".5"/>
-<g fill="#8b5a2b" stroke="#2a1a0e" stroke-width="1.2" opacity=".28" transform="translate(10 210) scale(1.25)">
-<path d="M20 20l40 15 15 30-10 12-30-25z"/><path d="M85 85l50 4 25-1 8 8-50 2-30-4z"/><path d="M105 25q30-12 50 5 8 25-10 38-25 4-40-12z"/><path d="M175 30l25-8 12 12-14 10 10 14-18 4-10-18z"/><path d="M232 52l35-8 25 20-30 10-20-4z"/></g>
+<g><rect x="0" y="142" width="400" height="172" fill="#b9a77f" stroke="#5a3a1a" stroke-width="2"/><g stroke="#5a3a1a" stroke-width=".5" stroke-dasharray="3 3" opacity=".45" fill="none"><path d="M14.1,144 V310"/><path d="M54.6,144 V310"/><path d="M95.1,144 V310"/><path d="M135.6,144 V310"/><path d="M176.1,144 V310"/><path d="M216.6,144 V310"/><path d="M257.1,144 V310"/><path d="M297.6,144 V310"/><path d="M338.1,144 V310"/><path d="M378.6,144 V310"/><path d="M0,170.2 H400"/><path d="M0,210.8 H400"/><path d="M0,251.2 H400"/><path d="M0,291.8 H400"/></g><g fill="#f7edd5" stroke="#5a3a1a" stroke-width=".8" stroke-linejoin="round"><path d="M16.5,165.4 L25.4,167.8 L35.2,168.6 L41.6,177.5 L51.4,183.2 L61.1,192.9 L67.6,193.7 L73.2,199.4 L81.3,205.9 L85.4,213.2 L90.2,219.7 L94.3,226.9 L94.3,234.2 L102.4,239.9 L103.2,249.6 L101.6,257.7 L96.7,258.5 L91.9,257.7 L83.8,250.4 L74.0,243.1 L65.1,235.1 L60.3,225.3 L57.0,218.0 L49.7,209.1 L44.9,197.0 L37.6,187.3 L31.9,180.0 L24.6,175.1 L17.3,170.2Z"/><path d="M96.7,265.8 L102.4,259.4 L109.7,259.4 L119.4,261.8 L124.3,265.0 L134.0,266.6 L141.3,263.4 L147.8,264.2 L156.7,266.6 L163.9,272.3 L171.2,273.9 L172.9,279.6 L163.1,278.8 L151.8,278.8 L140.5,277.2 L129.1,273.9 L117.8,273.1 L107.2,270.7 L99.1,266.6Z"/><path d="M157.5,268.3 L163.9,266.6 L168.0,268.3 L162.3,269.1Z"/><path d="M172.0,277.2 L178.5,276.4 L181.8,278.8 L176.9,282.0 L172.9,280.4Z"/><path d="M184.2,278.8 L189.9,278.0 L189.9,282.0 L185.0,282.8Z"/><path d="M190.7,279.6 L198.0,278.0 L206.9,278.0 L208.5,281.2 L196.3,283.6 L190.7,282.8Z"/><path d="M215.0,279.6 L224.7,278.8 L237.7,278.0 L240.1,280.4 L228.8,282.8 L216.6,282.0Z"/><path d="M208.5,286.9 L218.2,286.9 L223.9,290.9 L212.5,293.4 L208.5,290.9Z"/><path d="M244.9,293.4 L257.1,285.3 L273.3,278.8 L274.9,280.4 L262.0,288.5 L249.0,295.0Z"/><path d="M190.7,154.1 L198.0,160.5 L205.3,163.8 L210.9,167.8 L202.0,172.7 L199.6,177.5 L198.0,184.0 L197.2,194.6 L200.4,202.7 L197.2,206.7 L196.3,210.8 L192.3,217.2 L189.9,222.1 L186.6,229.4 L185.8,235.1 L184.2,240.7 L174.5,243.1 L172.0,239.1 L164.8,237.5 L155.8,238.3 L147.8,237.5 L138.8,235.1 L135.6,228.6 L134.0,220.5 L129.9,211.6 L127.5,202.7 L129.1,196.2 L133.2,193.7 L143.7,189.7 L154.2,186.4 L162.3,183.2 L169.6,175.1 L174.5,170.2 L181.0,166.2 L185.8,160.5Z"/><path d="M258.7,197.8 L250.6,201.0 L240.9,203.5 L228.8,202.7 L222.3,201.0 L216.6,205.9 L214.2,216.4 L211.7,222.9 L210.1,230.2 L207.7,235.1 L210.1,239.9 L213.4,243.1 L211.7,252.1 L212.5,256.1 L219.0,256.1 L220.6,248.0 L219.8,239.9 L221.5,233.4 L227.1,231.8 L230.4,239.1 L232.0,248.0 L237.7,252.1 L241.7,248.8 L240.1,243.1 L236.0,239.9 L232.8,235.1 L236.8,226.9 L243.3,218.8 L232.8,217.2 L224.7,218.0 L228.8,208.3 L236.8,206.7 L244.9,206.7 L253.9,206.7 L257.1,201.0Z"/><path d="M239.3,248.8 L243.3,251.2 L242.5,256.1 L238.5,253.7Z"/><path d="M279.0,192.9 L283.0,197.8 L280.6,202.7 L285.4,206.7 L283.0,213.2 L278.2,214.8 L280.6,208.3 L276.5,205.1 L279.8,201.0 L276.5,197.0Z"/><path d="M281.4,235.1 L289.5,233.4 L304.1,236.7 L300.0,238.3 L289.5,238.3 L283.0,237.5Z"/><path d="M268.4,236.7 L274.9,236.7 L274.9,241.5 L269.2,241.5Z"/><path d="M305.7,218.0 L315.4,214.0 L326.8,216.4 L330.8,218.8 L330.0,226.9 L334.1,236.7 L342.1,238.3 L352.7,229.4 L364.0,224.5 L374.6,228.6 L384.3,231.0 L386.7,232.6 L386.7,284.5 L378.6,277.2 L370.5,276.4 L362.4,278.0 L359.2,271.5 L362.4,261.0 L350.2,250.4 L338.1,246.4 L330.0,242.3 L321.9,242.3 L319.5,235.1 L325.1,232.6 L315.4,231.8 L313.8,223.7 L308.9,222.1 L304.9,220.5Z"/><path d="M344.6,218.8 L347.8,218.0 L347.8,220.5 L344.6,221.3Z"/><path d="M95.9,223.7 L109.7,226.9 L108.1,235.1 L98.3,231.8Z"/><path d="M115.3,231.8 L121.8,233.4 L118.6,238.3 L114.5,235.1Z"/><path d="M31.9,199.4 L36.8,202.7 L34.3,205.9 L30.3,203.5Z"/></g><g font-family="Georgia,serif" font-style="italic" font-size="6.5" fill="#3b2410" opacity=".85"><text x="22.2" y="191.3">Sumatra</text><text x="115.3" y="280.4">Jawa</text><text x="143.7" y="205.9">Kalimantan</text><text x="216.6" y="225.3">Sulawesi</text><text x="338.1" y="255.3">Papua</text><text x="249.0" y="275.6">Nusa Tenggara</text><text x="277.3" y="221.3">Maluku</text></g><text x="200" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="9" letter-spacing="3" fill="#3b2410">NUSANTARA · INDONESIA</text></g>
 <g opacity=".3" stroke="#2a1a0e" fill="none" stroke-width="2"><circle cx="338" cy="70" r="34"/><circle cx="338" cy="70" r="26"/><path d="M338 36v68M304 70h68"/><path d="M338 44l7 26-7 26-7-26z" fill="#8b1a1a"/>
 <circle cx="62" cy="96" r="30" fill="#c9a66b"/><path d="M34 84q14-10 28 0t26 12M50 66q8 8 6 22" /></g>
 <g fill="#8b5a2b" stroke="#2a1a0e" opacity=".3">
@@ -207,7 +218,7 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
   <p style="margin-top:22px"><button class="cta" data-k="fitur">Jelajahi fitur ↓</button></p>
  </section>
 
- <section id="s-menu" style="padding-top:20px"><span class="tag">Menu</span><h2>Jelajahi menu</h2><p class="sub">Ketuk salah satu kotak.</p><div class="mini"><button class="tile sq" data-k="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji</p></button><button class="tile sq" data-k="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-k="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-k="game"><span class="big">🎮</span><h3>Game</h3><p>3 game seru</p></button><button class="tile sq" data-k="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-k="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator &amp; sandi</p></button><button class="tile sq" data-k="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang web ini</p></button><div class="led" data-k="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></section>
+ <section id="s-menu" style="padding-top:20px"><span class="tag">Menu</span><h2>Jelajahi menu</h2><p class="sub">Ketuk salah satu kotak.</p><div class="mini"><button class="tile sq" data-k="fitur"><span class="big">✨</span><h3>Fitur</h3><p>Apa yang diuji</p></button><button class="tile sq" data-k="cara"><span class="big">⚙️</span><h3>Cara Kerja</h3><p>Dari kamera ke beranda</p></button><button class="tile sq" data-k="galeri"><span class="big">🖼️</span><h3>Galeri</h3><p>Ilustrasi keamanan</p></button><button class="tile sq" data-k="game"><span class="big">🎮</span><h3>Game</h3><p>4 game seru</p></button><button class="tile sq" data-k="koding"><span class="big">💻</span><h3>Museum Kode</h3><p>Belajar pemrograman</p></button><button class="tile sq" data-k="alat"><span class="big">🧰</span><h3>Alat</h3><p>Kalkulator &amp; sandi</p></button><button class="tile sq" data-k="tentang"><span class="big">ℹ️</span><h3>Tentang</h3><p>Tentang web ini</p></button><div class="led" data-k="creator"><div class="sq"><span class="big">🧑‍🎨</span><h3 style="margin:6px 0">Creator</h3><p style="margin:0;color:#aaa;font-size:14px">Siapa di balik web ini</p></div></div></div></section>
 
  <!-- Fitur -->
  <section id="s-fitur">
@@ -276,11 +287,11 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
   </div>
  </section>
 
- <footer>© FaceGate · Halaman uji verifikasi wajah · v3</footer></div>
+ <footer>© FaceGate · Halaman uji verifikasi wajah · v4</footer></div>
 
 <!-- GAME -->
 <div class="view hide" id="v-game">
- <h1>🎮 Ruang Game</h1><p class="sub">Tiga game kecil untuk dicoba. Pilih satu.</p>
+ <h1>🎮 Ruang Game</h1><p class="sub">Empat game kecil untuk dicoba. Pilih satu.</p>
  <div class="tile"><h3>1. Tebak Angka</h3><p>Aku memilih angka 1 sampai 20. Tebak dalam sebanyak mungkin percobaan.</p>
   <input id="gt" type="number" placeholder="Tebakanmu"><button onclick="tebak()">Tebak</button><div class="out2" id="gto">Mulai menebak!</div></div>
  <div class="tile" style="margin-top:12px"><h3>2. Tap Cepat</h3><p>Tekan tombol sebanyak mungkin dalam 10 detik.</p>
@@ -288,6 +299,11 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
  <div class="tile" style="margin-top:12px"><h3>3. Batu Gunting Kertas</h3><p>Lawan komputer.</p>
   <div class="row"><button onclick="bgk(0)">🪨</button><button onclick="bgk(1)">✂️</button><button onclick="bgk(2)">📄</button></div>
   <div class="out2" id="bgo">Pilih senjatamu</div></div>
+ <div class="tile" style="margin-top:12px"><h3>4. Flappy Burung 🐦</h3><p>Tekan <b>LONCAT</b> supaya burung terbang, lalu jatuh lagi. Lewati <b>40 pipa</b> untuk menang!</p>
+  <canvas id="fc" width="320" height="420" style="width:100%;border-radius:12px;display:block;touch-action:manipulation"></canvas>
+  <div class="out2" id="fo">Tekan Mulai / Ulang</div>
+  <button id="fj" style="font-size:20px;padding:16px;touch-action:manipulation" onpointerdown="floncat()">⬆️ LONCAT</button>
+  <button class="alt" onclick="fmulai()">Mulai / Ulang</button></div>
 </div>
 
 <!-- MUSEUM KODE -->
@@ -305,9 +321,11 @@ pre{background:#0b1220;color:#a5f3fc;padding:12px;border-radius:10px;overflow:au
 if (nama.length &gt; 3) console.log("Panjang!");
 for (let i = 1; i &lt;= 3; i++) console.log(i);</pre></div>
  <div class="tile" style="margin-top:12px"><h3>🧪 Ruang 3: Laboratorium</h3>
-  <p>Tulis JavaScript sendiri lalu jalankan. Gunakan <code>console.log(...)</code>.</p>
-  <textarea id="code" rows="5">for (let i = 1; i <= 5; i++) console.log("Halo " + i);</textarea>
-  <button onclick="jalan()">▶ Jalankan</button><pre id="co">Hasil muncul di sini</pre></div>
+  <p>Pilih bahasa, tulis kode apa saja, lalu jalankan. Hasilnya muncul di kotak hologram.</p>
+  <div class="pick"><button class="pk js on" data-lang="js" onclick="pilihBahasa('js')">⚡ JavaScript</button><button class="pk py" data-lang="py" onclick="pilihBahasa('py')">🐍 Python</button></div>
+  <textarea id="code" class="ed" rows="7" spellcheck="false">for (let i = 1; i <= 5; i++) console.log("Halo " + i);</textarea>
+  <button onclick="jalan()">▶ Jalankan</button>
+  <div class="holo" id="holo" data-lang="js"><div class="holo-h" id="holoh">◈ HOLOGRAM · JAVASCRIPT</div><pre id="co">Hasil muncul di sini</pre></div></div>
  <div class="tile" style="margin-top:12px"><h3>🌱 Ruang 4: Mulai Belajar</h3>
   <p>Mulai dari satu bahasa (Python atau JavaScript), buat proyek kecil, lalu salah dan perbaiki. Konsisten 30 menit sehari lebih baik daripada maraton sekali sebulan.</p></div>
 </div>
@@ -498,10 +516,31 @@ function bgk(k){
 }
 
 /* MUSEUM */
-function jalan(){
- const out=[],asli=console.log;
- const f=(...a)=>out.push(a.join(' '));
- try{new Function('console',$('code').value)({log:f})}catch(e){out.push('Error: '+e.message)}
+
+const KODE={js:'for (let i = 1; i <= 5; i++) console.log("Halo " + i);',py:'for i in range(1, 6):\n    print("Halo", i)'};
+let bhs='js',pyo=null;
+function pilihBahasa(b){
+ KODE[bhs]=$('code').value;bhs=b;$('code').value=KODE[b];
+ document.querySelectorAll('.pk').forEach(x=>x.classList.toggle('on',x.dataset.lang===b));
+ $('holo').dataset.lang=b;$('holoh').textContent='◈ HOLOGRAM · '+(b==='js'?'JAVASCRIPT':'PYTHON');
+ $('co').textContent='Hasil muncul di sini';
+}
+async function jalan(){
+ const out=[];
+ if(bhs==='js'){
+  const f=(...a)=>out.push(a.join(' '));
+  try{new Function('console',$('code').value)({log:f})}catch(e){out.push('Error: '+e.message)}
+ }else{
+  $('co').textContent='Memuat Python (sekali saja, ±10 MB)...';
+  try{
+   if(!pyo){
+    if(!window.loadPyodide)await new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+    pyo=await loadPyodide();
+   }
+   pyo.setStdout({batched:t=>out.push(t)});pyo.setStderr({batched:t=>out.push(t)});
+   await pyo.runPythonAsync($('code').value);
+  }catch(e){out.push('Error: '+String(e.message||e).split('\n').slice(-3).join('\n'))}
+ }
  $('co').textContent=out.join('\n')||'(tidak ada output)';
 }
 
@@ -511,6 +550,56 @@ function hari(){const v=$('tgl').value;if(!v)return;const d=Math.round((new Date
  $('hario').textContent=d===0?'Itu hari ini!':d>0?d+' hari lagi':Math.abs(d)+' hari yang lalu'}
 function sandi(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';const a=crypto.getRandomValues(new Uint8Array(14));
  $('sandio').textContent=Array.from(a,x=>c[x%c.length]).join('')}
+
+/* FLAPPY */
+const F={W:320,H:420,g:.42,jp:-6.4,gap:122,sp:2.3,N:40,gr:40,bx:80,r:12,pw:48};
+let fs=null,fraf=0;
+function fgambar(){
+ const c=$('fc'),x=c.getContext('2d');
+ x.fillStyle='#7dd3fc';x.fillRect(0,0,F.W,F.H);
+ x.fillStyle='rgba(255,255,255,.8)';[[50,70],[190,45],[270,110]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,16,0,7);x.arc(a+18,b+4,13,0,7);x.arc(a-16,b+5,12,0,7);x.fill()});
+ const st=fs||{y:F.H/2,v:0,p:[],sc:0};
+ st.p.forEach(p=>{if(p.x>F.W+60||p.x<-F.pw)return;x.fillStyle='#22a34a';x.strokeStyle='#14532d';x.lineWidth=2;
+  x.fillRect(p.x,0,F.pw,p.t);x.strokeRect(p.x,-2,F.pw,p.t+2);x.fillRect(p.x-3,p.t-14,F.pw+6,14);x.strokeRect(p.x-3,p.t-14,F.pw+6,14);
+  const b=p.t+F.gap;x.fillRect(p.x,b,F.pw,F.H-b);x.strokeRect(p.x,b,F.pw,F.H);x.fillRect(p.x-3,b,F.pw+6,14);x.strokeRect(p.x-3,b,F.pw+6,14)});
+ x.fillStyle='#a16207';x.fillRect(0,F.H-F.gr,F.W,F.gr);x.fillStyle='#65a30d';x.fillRect(0,F.H-F.gr,F.W,8);
+ x.save();x.translate(F.bx,st.y);x.rotate(Math.max(-.5,Math.min(1.1,st.v/9)));
+ x.fillStyle='#facc15';x.beginPath();x.arc(0,0,F.r,0,7);x.fill();x.strokeStyle='#92400e';x.lineWidth=2;x.stroke();
+ x.fillStyle='#fff';x.beginPath();x.arc(5,-4,4.5,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(6.5,-4,2,0,7);x.fill();
+ x.fillStyle='#f97316';x.beginPath();x.moveTo(10,0);x.lineTo(20,3);x.lineTo(10,6);x.fill();
+ x.fillStyle='#fde68a';x.beginPath();x.ellipse(-4,4,7,4,-.4,0,7);x.fill();x.restore();
+ x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=3;x.font='bold 26px system-ui';x.textAlign='center';
+ const t=st.sc+' / '+F.N;x.strokeText(t,F.W/2,40);x.fillText(t,F.W/2,40);
+}
+function fmulai(){
+ cancelAnimationFrame(fraf);
+ const p=[];for(let i=0;i<F.N;i++)p.push({x:420+i*185,t:55+Math.random()*(F.H-F.gr-55-55-F.gap),ok:false});
+ fs={y:F.H/2,v:F.jp,p,sc:0,run:true,last:performance.now()};
+ $('fo').textContent='Terbang! Lewati 40 pipa 🎯';fraf=requestAnimationFrame(floop);
+}
+function floncat(){
+ if(!fs||!fs.run){fmulai();return}
+ fs.v=F.jp;
+}
+function fakhir(m){fs.run=false;$('fo').textContent=m+' Tekan Mulai / Ulang.';fgambar()}
+function floop(now){
+ if(!fs||!fs.run)return;
+ if($('v-game').classList.contains('hide')){fs.run=false;$('fo').textContent='Dijeda. Tekan Mulai / Ulang.';return}
+ const d=Math.min((now-fs.last)/16.67,2.5);fs.last=now;
+ fs.v+=F.g*d;fs.y+=fs.v*d;
+ for(const p of fs.p){
+  p.x-=F.sp*d;
+  if(!p.ok&&p.x+F.pw<F.bx-F.r){p.ok=true;fs.sc++;$('fo').textContent='Pipa lewat: '+fs.sc+' / '+F.N}
+  if(F.bx+F.r>p.x-3&&F.bx-F.r<p.x+F.pw+3&&(fs.y-F.r<p.t||fs.y+F.r>p.t+F.gap)){return fakhir('💥 Menabrak pipa! Skor '+fs.sc+'.')}
+ }
+ if(fs.y+F.r>F.H-F.gr||fs.y-F.r<0)return fakhir('💥 Jatuh! Skor '+fs.sc+'.');
+ if(fs.sc>=F.N){fs.sc=F.N;return fakhir('🏆 MENANG! Kamu melewati 40 pipa!')}
+ fgambar();fraf=requestAnimationFrame(floop);
+}
+document.addEventListener('DOMContentLoaded',()=>{});
+const fcv=$('fc');fcv.addEventListener('pointerdown',e=>{e.preventDefault();floncat()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('v-game').classList.contains('hide')&&document.activeElement.tagName!=='INPUT'){e.preventDefault();floncat()}});
+fgambar();
 
 if (sessionStorage.getItem('user')) tampilkanHome();
 </script>
